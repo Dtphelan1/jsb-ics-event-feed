@@ -1,0 +1,71 @@
+name: Update feeds
+on:
+  schedule:
+    - cron: "17 11 * * *"   # 11:17 UTC: about 6 or 7 AM in Boston
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Only show what was read (no feeds, no email)
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: update-feeds
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Dry run
+        if: inputs.dry_run
+        run: python jsb_feed.py --dry-run
+
+      - name: Update feeds and send email
+        id: update
+        if: ${{ !inputs.dry_run }}
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+        run: |
+          code=0
+          python jsb_feed.py || code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+
+      # Exit code 1: site problem, nothing changed. 2: feeds fine, email failed.
+      # The daily commit also stops GitHub switching the schedule off after 60 quiet days.
+      - name: Save
+        if: ${{ !inputs.dry_run && steps.update.outputs.code != '1' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state public
+          git diff --cached --quiet || git commit -m "Update feeds"
+          git push
+
+      - uses: actions/upload-pages-artifact@v5
+        if: ${{ !inputs.dry_run && steps.update.outputs.code != '1' }}
+        with:
+          path: public
+      - uses: actions/deploy-pages@v5
+        id: deploy
+        if: ${{ !inputs.dry_run && steps.update.outputs.code != '1' }}
+
+      - name: Report failure
+        if: ${{ !inputs.dry_run && steps.update.outputs.code != '0' }}
+        run: |
+          echo "Run finished with code ${{ steps.update.outputs.code }}; see the update step."
+          exit 1

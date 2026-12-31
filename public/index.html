@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boston Japan events calendar feeds</title>
+<style>
+  :root { --ink:#1f2328; --soft:#5c636b; --line:#d9dce0; --bg:#fff; --link:#1f4e8c; }
+  @media (prefers-color-scheme: dark) { :root { --ink:#e8eaed; --soft:#a3a9b1; --line:#3a3f45; --bg:#17191c; --link:#8fb8ee; } }
+  body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.55 system-ui, sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:48px 20px; }
+  h1 { font-size:28px; line-height:1.2; margin:0 0 12px; }
+  h2 { font-size:19px; margin:0; }
+  p { margin:4px 0 0; }
+  .soft { color:var(--soft); }
+  a { color:var(--link); }
+  section { border-top:1px solid var(--line); padding:22px 0; margin-top:22px; }
+  section + section { margin-top:0; }
+  .links { display:flex; flex-wrap:wrap; gap:6px 22px; margin-top:12px; }
+  .links a { padding:6px 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Boston Japan events calendar feeds</h1>
+  <p>Subscribe once and events listed by the Japan Society of Boston appear in your calendar. Checked daily.</p>
+  <p class="soft">This is an unofficial feed, not run by the Society. Always confirm details on
+    <a href="https://www.japansocietyboston.org/events">their events page</a> before you go.</p>
+  <section data-feed="jsb"><h2>JSB events</h2><p class="soft">Hosted or sponsored by the Society. Members-only events are marked.</p></section>
+  <section data-feed="partners"><h2>Partner events</h2><p class="soft">Concerts, talks and festivals from their &ldquo;From Our Friends&rdquo; list.</p></section>
+  <section data-feed="long-runs"><h2>Exhibitions and long runs</h2><p class="soft">Opening day and closing week only, so they don&rsquo;t fill your calendar.</p></section>
+</main>
+<script>
+  for (const section of document.querySelectorAll("[data-feed]")) {
+    const url = new URL(section.dataset.feed + ".ics", location.href).href;
+    const webcal = url.replace(/^https?:/, "webcal:");
+    const links = document.createElement("div");
+    links.className = "links";
+    for (const [text, href] of [
+      ["Add to Google Calendar", "https://calendar.google.com/calendar/render?cid=" + encodeURIComponent(webcal)],
+      ["Add to Apple Calendar or Outlook", webcal],
+      ["Feed file", url],
+    ]) {
+      const a = document.createElement("a");
+      a.textContent = text;
+      a.href = href;
+      links.append(a);
+    }
+    section.append(links);
+  }
+</script>
+</body>
+</html>
