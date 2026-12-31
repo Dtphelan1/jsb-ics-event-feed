@@ -3,7 +3,7 @@
 Turns the [Japan Society of Boston events page](https://www.japansocietyboston.org/events) into calendar
 feeds that anyone can add to their calendar app.
 
-**[Subscribe to the feeds](https://dtphelan1.github.io/jsb-ics-event-feed/)**: free, with no sign-up or email address.
+**[Subscribe to the feeds](https://jsb-ics-event-feed.youcanjustdothings.net/)**: free, with no sign-up or email address.
 
 This is a passion project and was not made in coordination with JSB. Make sure to refer to JSB's
 true events page to confirm the latest on event offerings and event details. Hope this helps!
@@ -21,7 +21,8 @@ is new, changed, or about a month away. The email is not a mailing list: it goes
    (its free test sender only delivers to the account owner). Create an API key with sending access.
    In Settings > Secrets and variables > Actions, add `RESEND_API_KEY` and `EMAIL_TO`.
 5. **Go live.** Run the workflow again with the box unticked. You get one "feed is running" email.
-6. **Subscribe.** Open `https://<user>.github.io/<repo>/` and add the feeds you want.
+6. **Subscribe.** Open `https://<user>.github.io/<repo>/`, or your custom domain if you set one under
+   Settings > Pages, and add the feeds you want. Set the domain before sharing the link.
 
 It then runs every morning. GitHub emails you if a run fails.
 
