@@ -1,7 +1,7 @@
 name: Update feeds
 on:
   schedule:
-    - cron: "17 11 * * *"   # 11:17 UTC: about 6 or 7 AM in Boston
+    - cron: "17 11 * * *" # 11:17 UTC: about 6 or 7 AM in Boston, DST depending
   workflow_dispatch:
     inputs:
       dry_run:
@@ -32,7 +32,7 @@ jobs:
 
       - name: Dry run
         if: inputs.dry_run
-        run: python jsb_feed.py --dry-run
+        run: python -m jsb_feed --dry-run
 
       - name: Update feeds and send email
         id: update
@@ -42,7 +42,7 @@ jobs:
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
         run: |
           code=0
-          python jsb_feed.py || code=$?
+          python -m jsb_feed || code=$?
           echo "code=$code" >> "$GITHUB_OUTPUT"
 
       # Exit code 1: site problem, nothing changed. 2: feeds fine, email failed.
