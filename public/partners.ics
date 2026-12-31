@@ -1,0 +1,280 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//jsb-events-feed//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:JSB partner events
+X-WR-CALDESC:Listed under 'From Our Friends'. Unofficial feed.
+X-WR-TIMEZONE:America/New_York
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:31d310c6b55f9c0d@jsb-events-feed
+DTSTAMP:20261231T201228Z
+SEQUENCE:0
+DTSTART:20261231T230000Z
+DTEND:20270101T053000Z
+SUMMARY:Joya-e (除夜会)
+DESCRIPTION:Doors open at 6 p.m. and Lotus Sutra chanting begins at 7 p.m.\
+ , followed by a vegetarian potluck. Bringing a dish is optional. The templ
+ e bell rings 108 times beginning at midnight.\n\nRegister / tickets: https
+ ://www.meetup.com/buddhism-616/events/317675093/\n\nJSB page: https://www.
+ japansocietyboston.org/event-details/joya-e-chu-ye-hui
+URL:https://www.japansocietyboston.org/event-details/joya-e-chu-ye-hui
+STATUS:CONFIRMED
+LOCATION:Shingyozan Kōsen-ji\, 76 Merrimack St ste 11\, Haverhill\, MA 018
+ 30\, USA
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P30D
+DESCRIPTION:Sign up? Joya-e (除夜会)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:080b39cea9a150ad@jsb-events-feed
+DTSTAMP:20261231T201228Z
+SEQUENCE:0
+DTSTART:20270101T000000Z
+DTEND:20270101T013000Z
+SUMMARY:Kick Off New Year’s Eve: Yoko Miwa Trio at The Mad Monkfish
+DESCRIPTION:Ring out 2026 with one of Boston's most beloved piano trios\, l
+ ive in the Jazz Baroness Room at The Mad Monkfish. Music starts at 7 pm. Y
+ our ticket includes a three-course prix fixe dinner.\n\nRegister / tickets
+ : https://www.eventbrite.com/e/kick-off-new-years-eve-yoko-miwa-trio-at-th
+ e-mad-monkfish-tickets-2005106448363?aff=oddtdtcreator\n\nJSB page: https:
+ //www.japansocietyboston.org/event-details/kick-off-new-years-eve-yoko-miw
+ a-trio-at-the-mad-monkfish
+URL:https://www.japansocietyboston.org/event-details/kick-off-new-years-eve
+ -yoko-miwa-trio-at-the-mad-monkfish
+STATUS:CONFIRMED
+LOCATION:The Mad Monkfish\, 524 Massachusetts Ave\, Cambridge\, MA 02139\, 
+ USA
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P30D
+DESCRIPTION:Sign up? Kick Off New Year’s Eve: Yoko Miwa Trio at The Mad M
+ onkfish
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:9034a01551c5a26a@jsb-events-feed
+DTSTAMP:20261231T201228Z
+SEQUENCE:0
+DTSTART:20270101T020000Z
+DTEND:20270101T060000Z
+SUMMARY:New Year's Eve at Hojoko: Tokyo Disco
+DESCRIPTION:Same room. Louder night. Doors open at 9pm\, the DJ takes over 
+ at 10pm\, and the whole room raises a glass with a champagne toast at midn
+ ight. Sushi apps included\, and the party goes until 1am. Early bird ticke
+ ts are $30 per person through December 24\, then $40. Limited to 150 ticke
+ ts.\n\nRegister / tickets: https://www.opentable.com/booking/experiences-a
+ vailability?rid=152911&restref=152911&experienceId=882230&utm_source=partn
+ er&utm_medium=referral&utm_campaign=hojoko_tokyodisco_2026&utm_content=par
+ tner_listing\n\nJSB page: https://www.japansocietyboston.org/event-details
+ /new-years-eve-at-hojoko-tokyo-disco
+URL:https://www.japansocietyboston.org/event-details/new-years-eve-at-hojok
+ o-tokyo-disco
+STATUS:CONFIRMED
+LOCATION:Hojoko\, 1271 Boylston St\, Boston\, MA 02215\, USA
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P30D
+DESCRIPTION:Sign up? New Year's Eve at Hojoko: Tokyo Disco
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:af6592494f80691f@jsb-events-feed
+DTSTAMP:20261231T201228Z
+SEQUENCE:0
+DTSTART:20270101T140000Z
+DTEND:20270101T170000Z
+SUMMARY:Shushō-e (修正会)
+DESCRIPTION:Begin the New Year with a welcoming Nichiren Shū Buddhist serv
+ ice. Doors open at 9 a.m. New Year prayers and blessings run from 10 a.m. 
+ to noon.\n\nRegister / tickets: https://www.meetup.com/buddhism-616/events
+ /317675139/\n\nJSB page: https://www.japansocietyboston.org/event-details/
+ shusho-e-xiu-zheng-hui
+URL:https://www.japansocietyboston.org/event-details/shusho-e-xiu-zheng-hui
+STATUS:CONFIRMED
+LOCATION:Shingyozan Kōsen-ji\, 76 Merrimack St ste 11\, Haverhill\, MA 018
+ 30\, USA
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P30D
+DESCRIPTION:Sign up? Shushō-e (修正会)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:606cf8f6a9c5d40a@jsb-events-feed
+DTSTAMP:20261231T201228Z
+SEQUENCE:0
+DTSTART:20270111T210000Z
+DTEND:20270111T230000Z
+SUMMARY:Coming of Age Ceremony
+DESCRIPTION:In Japan\, Coming of Age Day (成人の日 / Seijin no Hi) is a
+ n important cultural milestone celebrating the transition into adulthood. 
+ For the first time\, Showa Boston is opening its annual Coming of Age Cere
+ mony to members of the public turning 20 years old in 2025\, 2026\, or 202
+ 7.\n\nNo end time listed\; 2 hours assumed.\n\nRegister / tickets: https:/
+ /docs.google.com/forms/d/e/1FAIpQLSd8L3Qx4lVBT10ctiWGTsJ1t-lPrg0-gyZC0lvCv
+ -nLP-hIqQ/viewform\n\nJSB page: https://www.japansocietyboston.org/event-d
+ etails/coming-of-age-ceremony
+URL:https://www.japansocietyboston.org/event-details/coming-of-age-ceremony
+STATUS:CONFIRMED
+LOCATION:Showa Boston Institute Rainbow Hall\, 420 Pond St\, Jamaica Plain\
+ , MA 02130\, USA
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P30D
+DESCRIPTION:Sign up? Coming of Age Ceremony
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:d5f926aab8510a21@jsb-events-feed
+DTSTAMP:20261231T201228Z
+SEQUENCE:0
+DTSTART:20270112T230000Z
+DTEND:20270113T000000Z
+SUMMARY:On the Frontiers of “Neurolaw”: How Will Neuroscience Technolog
+ ies Change our Social Landscape?
+DESCRIPTION:How might advances in neuroscience reshape our understanding of
+  law\, ethics\, and society? Join us for a discussion exploring the emergi
+ ng field of neurolaw\, including the legal and ethical questions surroundi
+ ng technologies that measure and interact with the human brain.\n\nRegiste
+ r / tickets: https://docs.google.com/forms/d/e/1FAIpQLSeU46ULTi_YS9nwwUOXj
+ aW6JStT7WIz21svw_A7MdmbMT0VOA/viewform\n\nJSB page: https://www.japansocie
+ tyboston.org/event-details/on-the-frontiers-of-neurolaw-how-will-neuroscie
+ nce-technologies-change-our-social-landscape
+URL:https://www.japansocietyboston.org/event-details/on-the-frontiers-of-ne
+ urolaw-how-will-neuroscience-technologies-change-our-social-landscape
+STATUS:CONFIRMED
+LOCATION:Showa Boston Institute Provost Hall\, 420 Pond St\, Jamaica Plain\
+ , MA 02130\, USA
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P30D
+DESCRIPTION:Sign up? On the Frontiers of “Neurolaw”: How Will Neuroscie
+ nce Technologies Change our Social Landscape?
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f861ca1d79c148f5@jsb-events-feed
+DTSTAMP:20261231T201228Z
+SEQUENCE:0
+DTSTART:20270203T003000Z
+DTEND:20270203T023000Z
+SUMMARY:Mitsuko Uchida at Symphony Hall
+DESCRIPTION:Pianist Mitsuko Uchida is renowned for the pure\, peerless stru
+ cture of her interpretations and her faithful dedication to composer and s
+ core. Boston hasn't experienced a solo performance from Uchida in a genera
+ tion\, yet the recital stage offers an unparalleled showcase for her brill
+ iance.\n\nNo end time listed\; 2 hours assumed.\n\nRegister / tickets: htt
+ ps://www.vivoperformingarts.org/productions/mitsuko-uchida/?gad_source=1&g
+ ad_campaignid=24364964551&gbraid=0AAAAADuKrUZuQWQ7-Z9XTeFx8fydDxyMj&gclid=
+ Cj0KCQiAionZBhDdARIsAF_NKo2GUoURG5P8mFMbI_KfJ7EekZd2BPnHz1pSJalWthG5cz3VO8
+ v4WNgaAnf6EALw_wcB\n\nJSB page: https://www.japansocietyboston.org/event-d
+ etails/mitsuko-uchida-at-symphony-hall
+URL:https://www.japansocietyboston.org/event-details/mitsuko-uchida-at-symp
+ hony-hall
+STATUS:CONFIRMED
+LOCATION:Symphony Hall\, 301 Massachusetts Ave\, Boston\, MA 02115\, USA
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P30D
+DESCRIPTION:Sign up? Mitsuko Uchida at Symphony Hall
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:0f14af9066b2929f-day1@jsb-events-feed
+DTSTAMP:20261231T201228Z
+SEQUENCE:0
+DTSTART:20270213T010000Z
+DTEND:20270213T030000Z
+SUMMARY:YAMATO: The Drummers of Japan (day 1 of 2)
+DESCRIPTION:Renowned for their extraordinary athleticism and artistry\, YAM
+ ATO: The Drummers of Japan return with their powerful new production\, Tam
+ ayura: Echoes of the Soul\, featuring more than 40 traditional taiko drums
+ .\n\nListed as: Fri\, Feb 12\, 2027 – Sat\, Feb 13\, 2027\, 8:00 PM – 
+ 10:00 PM each day (check times)\n\nRegister / tickets: https://www.globala
+ rtslive.org/content/event_page/10514/\n\nJSB page: https://www.japansociet
+ yboston.org/event-details/yamato-the-drummers-of-japan
+URL:https://www.japansocietyboston.org/event-details/yamato-the-drummers-of
+ -japan
+STATUS:CONFIRMED
+LOCATION:Takeda Theater at The Platform\, 315 Kendall St\, Cambridge\, MA 0
+ 2142\, USA
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P30D
+DESCRIPTION:Sign up? YAMATO: The Drummers of Japan
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:0f14af9066b2929f-day2@jsb-events-feed
+DTSTAMP:20261231T201228Z
+SEQUENCE:0
+DTSTART:20270214T010000Z
+DTEND:20270214T030000Z
+SUMMARY:YAMATO: The Drummers of Japan (day 2 of 2)
+DESCRIPTION:Renowned for their extraordinary athleticism and artistry\, YAM
+ ATO: The Drummers of Japan return with their powerful new production\, Tam
+ ayura: Echoes of the Soul\, featuring more than 40 traditional taiko drums
+ .\n\nListed as: Fri\, Feb 12\, 2027 – Sat\, Feb 13\, 2027\, 8:00 PM – 
+ 10:00 PM each day (check times)\n\nRegister / tickets: https://www.globala
+ rtslive.org/content/event_page/10514/\n\nJSB page: https://www.japansociet
+ yboston.org/event-details/yamato-the-drummers-of-japan
+URL:https://www.japansocietyboston.org/event-details/yamato-the-drummers-of
+ -japan
+STATUS:CONFIRMED
+LOCATION:Takeda Theater at The Platform\, 315 Kendall St\, Cambridge\, MA 0
+ 2142\, USA
+END:VEVENT
+BEGIN:VEVENT
+UID:313eac4fcab5e692@jsb-events-feed
+DTSTAMP:20261231T201228Z
+SEQUENCE:0
+DTSTART:20270228T200000Z
+DTEND:20270228T220000Z
+SUMMARY:Yoko Miwa Trio
+DESCRIPTION:In a Vivo Performing Arts debut not to be missed\, Boston-based
+  pianist Yoko Miwa arrives at Neighborhood Arts with her celebrated trio b
+ ringing their signature clarity\, strength\, and poetry.\n\nNo end time li
+ sted\; 2 hours assumed.\n\nRegister / tickets: https://www.vivoperforminga
+ rts.org/productions/yoko-miwa-trio/\n\nJSB page: https://www.japansocietyb
+ oston.org/event-details/yoko-miwa-trio
+URL:https://www.japansocietyboston.org/event-details/yoko-miwa-trio
+STATUS:CONFIRMED
+LOCATION:Multicultural Arts Center\, 41 Second St\, Cambridge\, MA 02141\, 
+ USA
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P30D
+DESCRIPTION:Sign up? Yoko Miwa Trio
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:bb679283559dfb1c@jsb-events-feed
+DTSTAMP:20261231T201228Z
+SEQUENCE:0
+DTSTART:20270411T210000Z
+DTEND:20270411T230000Z
+SUMMARY:Stanley Clarke & Hiromi
+DESCRIPTION:A boundary-defying pianist who never fails to deliver an exhila
+ rating experience\, Hiromi returns with a must-see personal tribute. Joini
+ ng forces with bass legend Stanley Clarke\, they honor Chick Corea\, the C
+ helsea-born jazz giant who had massive influence on both of their lives an
+ d careers.\n\nNo end time listed\; 2 hours assumed.\n\nRegister / tickets:
+  https://www.vivoperformingarts.org/productions/stanley-clarke-and-hiromi/
+ \n\nJSB page: https://www.japansocietyboston.org/event-details/stanley-cla
+ rke-hiromi
+URL:https://www.japansocietyboston.org/event-details/stanley-clarke-hiromi
+STATUS:CONFIRMED
+LOCATION:Berklee Performance Center\, 136 Massachusetts Ave\, Boston\, MA 0
+ 2115\, USA
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P30D
+DESCRIPTION:Sign up? Stanley Clarke & Hiromi
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,227 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//jsb-events-feed//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:JSB events
+X-WR-CALDESC:Hosted or sponsored by the Japan Society of Boston. Unofficial
+  feed.
+X-WR-TIMEZONE:America/New_York
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:0cc4e21cad5ca906@jsb-events-feed
+DTSTAMP:20261231T201228Z
+SEQUENCE:0
+DTSTART:20270116T170000Z
+DTEND:20270116T210000Z
+SUMMARY:Japanese New Year Celebration 2027
+DESCRIPTION:Ring in 2027 with a Japanese New Year Celebration at Bow Market
+ ! JSB will host a booth where visitors of all ages can enjoy making Japane
+ se new year's cards\, or nengajo (年賀状).\n\nJSB page: https://www.jap
+ ansocietyboston.org/event-details/japanese-new-year-celebration-2027
+URL:https://www.japansocietyboston.org/event-details/japanese-new-year-cele
+ bration-2027
+STATUS:CONFIRMED
+LOCATION:Bow Market\, 1 Bow Mkt Wy\, Somerville\, MA 02143\, USA
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P30D
+DESCRIPTION:Sign up? Japanese New Year Celebration 2027
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:9fd4626e7e7d8922@jsb-events-feed
+DTSTAMP:20261231T201228Z
+SEQUENCE:0
+DTSTART:20270126T133000Z
+DTEND:20270126T153000Z
+SUMMARY:The Rise of the Family Office: A US-Japan Dialogue
+DESCRIPTION:Come to this event to hear an exchange of opinions between lead
+ ers from the US and Japan working in family offices\, exploring what each 
+ side can mutually learn while forging a new future.\n\nRegister / tickets:
+  https://japansocietyboston.wildapricot.org/event-6893900\n\nJSB page: htt
+ ps://www.japansocietyboston.org/event-details/the-rise-of-the-family-offic
+ e-a-us-japan-dialogue
+URL:https://www.japansocietyboston.org/event-details/the-rise-of-the-family
+ -office-a-us-japan-dialogue
+STATUS:CONFIRMED
+LOCATION:100 High St\, 9th floor\, Boston\, MA 02110\, USA
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P30D
+DESCRIPTION:Sign up? The Rise of the Family Office: A US-Japan Dialogue
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f4af0dce1e124cc1@jsb-events-feed
+DTSTAMP:20261231T201228Z
+SEQUENCE:0
+DTSTART:20270127T153000Z
+DTEND:20270127T163000Z
+SUMMARY:[Members] Keiken: No Moon is Mine – Private Exhibition Experience
+  & Artist Meet-and-Greet
+DESCRIPTION:Experience the immersive exhibition "Keiken: No Moon is Mine" a
+ t Emerson Contemporary\, featuring interactive environments\, embodied tec
+ hnologies\, and participatory storytelling. Plus\, meet artist Hana Omori 
+ during her visit to Boston. (Open to JSB Members only)\n\nRegister / ticke
+ ts: https://japansocietyboston.wildapricot.org/event-6969034\n\nJSB page: 
+ https://www.japansocietyboston.org/event-details/keiken-no-moon-is-mine-pr
+ ivate-exhibition-experience-artist-meet-and-greet
+URL:https://www.japansocietyboston.org/event-details/keiken-no-moon-is-mine
+ -private-exhibition-experience-artist-meet-and-greet
+STATUS:CONFIRMED
+LOCATION:Emerson College Media Art Gallery\, 25 Avery St\, Boston\, MA 0211
+ 1\, USA
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P30D
+DESCRIPTION:Sign up? Keiken: No Moon is Mine – Private Exhibition Experie
+ nce & Artist Meet-and-Greet
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:b9b30a461b8e2422@jsb-events-feed
+DTSTAMP:20261231T201228Z
+SEQUENCE:0
+DTSTART:20270127T230000Z
+DTEND:20270128T003000Z
+SUMMARY:[Members] JSB Book Club: The Wild Geese
+DESCRIPTION:The JSB Book Club will meet in January to discuss Mori Ogai's m
+ odern classic\, "The Wild Geese". (Open to JSB Members only)\n\nRegister /
+  tickets: https://japansocietyboston.wildapricot.org/event-6965871\n\nJSB 
+ page: https://www.japansocietyboston.org/event-details/jsb-book-club-the-w
+ ild-geese-2027-01-27-18-00
+URL:https://www.japansocietyboston.org/event-details/jsb-book-club-the-wild
+ -geese-2027-01-27-18-00
+STATUS:CONFIRMED
+LOCATION:Online
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P30D
+DESCRIPTION:Sign up? JSB Book Club: The Wild Geese
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:b95f9521a8216047@jsb-events-feed
+DTSTAMP:20261231T201228Z
+SEQUENCE:0
+DTSTART:20270129T200000Z
+DTEND:20270129T210000Z
+SUMMARY:[Members] Behind-the-Scenes Tour: Japanese Objects Conservation at 
+ the MFA
+DESCRIPTION:Get a rare behind-the-scenes look at how the MFA's Japanese obj
+ ects conservation team cares for works in the collection and prepares to r
+ eopen the Arts of Japan galleries. (Open to JSB Members only)\n\nRegister 
+ / tickets: https://japansocietyboston.wildapricot.org/event-6948555\n\nJSB
+  page: https://www.japansocietyboston.org/event-details/behind-the-scenes-
+ tour-japanese-objects-conservation-at-the-mfa
+URL:https://www.japansocietyboston.org/event-details/behind-the-scenes-tour
+ -japanese-objects-conservation-at-the-mfa
+STATUS:CONFIRMED
+LOCATION:Museum of Fine Arts\, Boston\, 465 Huntington Ave\, Boston\, MA 02
+ 115\, USA
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P30D
+DESCRIPTION:Sign up? Behind-the-Scenes Tour: Japanese Objects Conservation 
+ at the MFA
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ed118bd6328aa32c@jsb-events-feed
+DTSTAMP:20261231T201228Z
+SEQUENCE:0
+DTSTART:20270202T230000Z
+DTEND:20270203T010000Z
+SUMMARY:[Members] Connect with JSB! – Shinnenkai 2027
+DESCRIPTION:JSB welcomes all members to join us for a new year social featu
+ ring sake\, sushi\, and a Japanese whisky tasting! Celebrate the start of 
+ 2027\, connect with the community\, and enjoy great Japanese food and drin
+ k in this friendly reception-style gathering. (Open to JSB Members only)\n
+ \nSign-up note: Registration closes on January 28th or when capacity is re
+ ached.\n\nRegister / tickets: https://japansocietyboston.wildapricot.org/e
+ vent-6952661\n\nJSB page: https://www.japansocietyboston.org/event-details
+ /connect-with-jsb-shinnenkai-2027
+URL:https://www.japansocietyboston.org/event-details/connect-with-jsb-shinn
+ enkai-2027
+STATUS:CONFIRMED
+LOCATION:The Annex at The Charles River Speedway\, 525 Western Ave\, Bright
+ on\, MA 02135\, USA
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P30D
+DESCRIPTION:Sign up? Connect with JSB! – Shinnenkai 2027
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:4d7889f111c5a4c2@jsb-events-feed
+DTSTAMP:20261231T201228Z
+SEQUENCE:0
+DTSTART:20270224T230000Z
+DTEND:20270225T003000Z
+SUMMARY:[Members] JSB Film Club: The Funeral (1984)
+DESCRIPTION:The JSB Film Club will meet in February to discuss The Funeral 
+ (1984)\, the rollicking and wistful first feature from maverick writer-dir
+ ector Juzo Itami. (Open to JSB Members only)\n\nRegister / tickets: https:
+ //japansocietyboston.wildapricot.org/event-6969053\n\nJSB page: https://ww
+ w.japansocietyboston.org/event-details/jsb-film-club-the-funeral-1984-2027
+ -02-24-18-00
+URL:https://www.japansocietyboston.org/event-details/jsb-film-club-the-fune
+ ral-1984-2027-02-24-18-00
+STATUS:CONFIRMED
+LOCATION:Online
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P30D
+DESCRIPTION:Sign up? JSB Film Club: The Funeral (1984)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ea5468434c769f91-day1@jsb-events-feed
+DTSTAMP:20261231T201228Z
+SEQUENCE:0
+DTSTART:20271009T130000Z
+DTEND:20271009T220000Z
+SUMMARY:Boston Stationery Festival (day 1 of 2)
+DESCRIPTION:Boston's first annual celebration of stationery culture — the
+  pens\, papers\, journals\, and stickers that turn everyday writing into a
+  chance for self-expression. Explore Japanese and local products in the ma
+ rketplace\, participate in hands-on workshops\, and connect with fellow st
+ ationery fans.\n\nListed as: Sat\, Oct 9\, 2027 – Sun\, Oct 10\, 2027\, 
+ 9:00 AM – 6:00 PM each day (check times)\n\nRegister / tickets: http://w
+ ww.japansocietyboston.org/boston-stationery-festival\n\nJSB page: https://
+ www.japansocietyboston.org/event-details/boston-stationery-festival
+URL:https://www.japansocietyboston.org/event-details/boston-stationery-fest
+ ival
+STATUS:CONFIRMED
+LOCATION:Artists For Humanity EpiCenter\, 100 W 2nd St\, Boston\, MA 02127\
+ , USA
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P30D
+DESCRIPTION:Sign up? Boston Stationery Festival
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ea5468434c769f91-day2@jsb-events-feed
+DTSTAMP:20261231T201228Z
+SEQUENCE:0
+DTSTART:20271010T130000Z
+DTEND:20271010T220000Z
+SUMMARY:Boston Stationery Festival (day 2 of 2)
+DESCRIPTION:Boston's first annual celebration of stationery culture — the
+  pens\, papers\, journals\, and stickers that turn everyday writing into a
+  chance for self-expression. Explore Japanese and local products in the ma
+ rketplace\, participate in hands-on workshops\, and connect with fellow st
+ ationery fans.\n\nListed as: Sat\, Oct 9\, 2027 – Sun\, Oct 10\, 2027\, 
+ 9:00 AM – 6:00 PM each day (check times)\n\nRegister / tickets: http://w
+ ww.japansocietyboston.org/boston-stationery-festival\n\nJSB page: https://
+ www.japansocietyboston.org/event-details/boston-stationery-festival
+URL:https://www.japansocietyboston.org/event-details/boston-stationery-fest
+ ival
+STATUS:CONFIRMED
+LOCATION:Artists For Humanity EpiCenter\, 100 W 2nd St\, Boston\, MA 02127\
+ , USA
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,349 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//jsb-events-feed//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:JSB exhibitions and long runs
+X-WR-CALDESC:Opening day and closing week. Unofficial feed.
+X-WR-TIMEZONE:America/New_York
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:5b56d3d8ba27c96d-opens@jsb-events-feed
+DTSTAMP:20261231T201228Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20260905
+DTEND;VALUE=DATE:20260906
+SUMMARY:Opens: Naoko Matsubara’s Woodblock Worlds
+DESCRIPTION:Naoko Matsubara creates bold\, expressive woodblock prints depi
+ cting everything from nature and motherhood to music\, dance\, and theater
+ . This exhibition celebrates the artist’s storied career\, now in its se
+ venth decade\, by focusing on specific locations that have been transforma
+ tive for her practice.\n\nListed as: Sat\, Sep 5\, 2026 – Sun\, May 16\,
+  2027\n\nRegister / tickets: https://www.mfa.org/exhibition/naoko-matsubar
+ as-woodblock-worlds\n\nJSB page: https://www.japansocietyboston.org/event-
+ details/naoko-matsubaras-woodblock-worlds
+URL:https://www.japansocietyboston.org/event-details/naoko-matsubaras-woodb
+ lock-worlds
+STATUS:CONFIRMED
+LOCATION:Museum of Fine Arts\, Boston\, 465 Huntington Ave\, Boston\, MA 02
+ 115\, USA
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:5b56d3d8ba27c96d-closing@jsb-events-feed
+DTSTAMP:20261231T201228Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270510
+DTEND;VALUE=DATE:20270517
+SUMMARY:Last week: Naoko Matsubara’s Woodblock Worlds
+DESCRIPTION:Naoko Matsubara creates bold\, expressive woodblock prints depi
+ cting everything from nature and motherhood to music\, dance\, and theater
+ . This exhibition celebrates the artist’s storied career\, now in its se
+ venth decade\, by focusing on specific locations that have been transforma
+ tive for her practice.\n\nListed as: Sat\, Sep 5\, 2026 – Sun\, May 16\,
+  2027\n\nRegister / tickets: https://www.mfa.org/exhibition/naoko-matsubar
+ as-woodblock-worlds\n\nJSB page: https://www.japansocietyboston.org/event-
+ details/naoko-matsubaras-woodblock-worlds
+URL:https://www.japansocietyboston.org/event-details/naoko-matsubaras-woodb
+ lock-worlds
+STATUS:CONFIRMED
+LOCATION:Museum of Fine Arts\, Boston\, 465 Huntington Ave\, Boston\, MA 02
+ 115\, USA
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:7de0748101a80014-opens@jsb-events-feed
+DTSTAMP:20261231T201228Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20261009
+DTEND;VALUE=DATE:20261010
+SUMMARY:Opens: Beyond the Floating World: Viewing Japanese Prints with Smit
+ h Faculty
+DESCRIPTION:Selected by eight Smith College faculty members\, these 35 Japa
+ nese woodblock prints invite viewers to consider how works of art can spea
+ k across disciplines. Faculty participants came from art history\, East As
+ ian studies\, History\, and Chemistry.\n\nListed as: Fri\, Oct 9\, 2026 
+ – Sun\, Apr 4\, 2027\n\nRegister / tickets: https://scma.smith.edu/beyon
+ dthefloatingworld\n\nJSB page: https://www.japansocietyboston.org/event-de
+ tails/beyond-the-floating-world-viewing-japanese-prints-with-smith-faculty
+URL:https://www.japansocietyboston.org/event-details/beyond-the-floating-wo
+ rld-viewing-japanese-prints-with-smith-faculty
+STATUS:CONFIRMED
+LOCATION:Smith College Museum of Art\, 20 Elm St\, Northampton\, MA 01063\,
+  USA
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:7de0748101a80014-closing@jsb-events-feed
+DTSTAMP:20261231T201228Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270329
+DTEND;VALUE=DATE:20270405
+SUMMARY:Last week: Beyond the Floating World: Viewing Japanese Prints with 
+ Smith Faculty
+DESCRIPTION:Selected by eight Smith College faculty members\, these 35 Japa
+ nese woodblock prints invite viewers to consider how works of art can spea
+ k across disciplines. Faculty participants came from art history\, East As
+ ian studies\, History\, and Chemistry.\n\nListed as: Fri\, Oct 9\, 2026 
+ – Sun\, Apr 4\, 2027\n\nRegister / tickets: https://scma.smith.edu/beyon
+ dthefloatingworld\n\nJSB page: https://www.japansocietyboston.org/event-de
+ tails/beyond-the-floating-world-viewing-japanese-prints-with-smith-faculty
+URL:https://www.japansocietyboston.org/event-details/beyond-the-floating-wo
+ rld-viewing-japanese-prints-with-smith-faculty
+STATUS:CONFIRMED
+LOCATION:Smith College Museum of Art\, 20 Elm St\, Northampton\, MA 01063\,
+  USA
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:00dccc7699a91fda-opens@jsb-events-feed
+DTSTAMP:20261231T201228Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20261024
+DTEND;VALUE=DATE:20261025
+SUMMARY:Opens: Kawada Kikuji: Chizu (The Map)
+DESCRIPTION:In 1965\, Japanese photographer Kawada Kikuji (b. 1933) publish
+ ed Chizu\, a photobook that defies clear narratives or explanations. This 
+ exhibition explores the full scope of Chizu through the MFA’s extensive 
+ archive of images\, negatives\, notes\, contact sheets\, and an original c
+ opy of the book.\n\nListed as: Sat\, Oct 24\, 2026 – Sun\, Jul 18\, 2027
+ \n\nRegister / tickets: https://www.mfa.org/exhibition/kawada-kikuji-chizu
+ -the-map\n\nJSB page: https://www.japansocietyboston.org/event-details/kaw
+ ada-kikuji-chizu-the-map
+URL:https://www.japansocietyboston.org/event-details/kawada-kikuji-chizu-th
+ e-map
+STATUS:CONFIRMED
+LOCATION:Museum of Fine Arts\, Boston\, 465 Huntington Ave\, Boston\, MA 02
+ 115\, USA
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:00dccc7699a91fda-closing@jsb-events-feed
+DTSTAMP:20261231T201228Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270712
+DTEND;VALUE=DATE:20270719
+SUMMARY:Last week: Kawada Kikuji: Chizu (The Map)
+DESCRIPTION:In 1965\, Japanese photographer Kawada Kikuji (b. 1933) publish
+ ed Chizu\, a photobook that defies clear narratives or explanations. This 
+ exhibition explores the full scope of Chizu through the MFA’s extensive 
+ archive of images\, negatives\, notes\, contact sheets\, and an original c
+ opy of the book.\n\nListed as: Sat\, Oct 24\, 2026 – Sun\, Jul 18\, 2027
+ \n\nRegister / tickets: https://www.mfa.org/exhibition/kawada-kikuji-chizu
+ -the-map\n\nJSB page: https://www.japansocietyboston.org/event-details/kaw
+ ada-kikuji-chizu-the-map
+URL:https://www.japansocietyboston.org/event-details/kawada-kikuji-chizu-th
+ e-map
+STATUS:CONFIRMED
+LOCATION:Museum of Fine Arts\, Boston\, 465 Huntington Ave\, Boston\, MA 02
+ 115\, USA
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:300fe0b7d877ecf0-opens@jsb-events-feed
+DTSTAMP:20261231T201228Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20261121
+DTEND;VALUE=DATE:20261122
+SUMMARY:Opens: Beasts of Legend: Animals in East Asian Art
+DESCRIPTION:This Worcester Art Museum exhibition explores the lasting cultu
+ ral power of dragons\, tigers\, and monkeys across East Asian art. Spannin
+ g seven centuries\, it features works from China\, Japan\, and Korea in me
+ dia ranging from paintings and textiles to puppets and sculpture.\n\nListe
+ d as: Sat\, Nov 21\, 2026 – Sun\, Feb 21\, 2027\n\nRegister / tickets: h
+ ttps://www.worcesterart.org/exhibitions/beasts-of-legend-animals-in-east-a
+ sian-art/\n\nJSB page: https://www.japansocietyboston.org/event-details/be
+ asts-of-legend-animals-in-east-asian-art
+URL:https://www.japansocietyboston.org/event-details/beasts-of-legend-anima
+ ls-in-east-asian-art
+STATUS:CONFIRMED
+LOCATION:Worcester Art Museum\, 55 Salisbury St\, Worcester\, MA 01609\, US
+ A
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:300fe0b7d877ecf0-closing@jsb-events-feed
+DTSTAMP:20261231T201228Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270222
+SUMMARY:Last week: Beasts of Legend: Animals in East Asian Art
+DESCRIPTION:This Worcester Art Museum exhibition explores the lasting cultu
+ ral power of dragons\, tigers\, and monkeys across East Asian art. Spannin
+ g seven centuries\, it features works from China\, Japan\, and Korea in me
+ dia ranging from paintings and textiles to puppets and sculpture.\n\nListe
+ d as: Sat\, Nov 21\, 2026 – Sun\, Feb 21\, 2027\n\nRegister / tickets: h
+ ttps://www.worcesterart.org/exhibitions/beasts-of-legend-animals-in-east-a
+ sian-art/\n\nJSB page: https://www.japansocietyboston.org/event-details/be
+ asts-of-legend-animals-in-east-asian-art
+URL:https://www.japansocietyboston.org/event-details/beasts-of-legend-anima
+ ls-in-east-asian-art
+STATUS:CONFIRMED
+LOCATION:Worcester Art Museum\, 55 Salisbury St\, Worcester\, MA 01609\, US
+ A
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0c9ae2db46fe2fd6-opens@jsb-events-feed
+DTSTAMP:20261231T201228Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20261209
+DTEND;VALUE=DATE:20261210
+SUMMARY:Opens: Origami Unfolded
+DESCRIPTION:This multigenerational exhibition in the Dotty Brown Art & Natu
+ re Center highlights origami as not only a dynamic art form\, but also an 
+ important influence on innovations in science\, engineering\, math and mor
+ e. See works from leading origami artists\, including Michael G. LaFosse.\
+ n\nListed as: Wed\, Dec 9\, 2026 – Sun\, Sep 17\, 2028\n\nRegister / tic
+ kets: https://www.pem.org/exhibitions/origami-unfolded\n\nJSB page: https:
+ //www.japansocietyboston.org/event-details/origami-unfolded-2
+URL:https://www.japansocietyboston.org/event-details/origami-unfolded-2
+STATUS:CONFIRMED
+LOCATION:Peabody Essex Museum\, 161 Essex St\, Salem\, MA 01970\, USA
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0c9ae2db46fe2fd6-closing@jsb-events-feed
+DTSTAMP:20261231T201228Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280911
+DTEND;VALUE=DATE:20280918
+SUMMARY:Last week: Origami Unfolded
+DESCRIPTION:This multigenerational exhibition in the Dotty Brown Art & Natu
+ re Center highlights origami as not only a dynamic art form\, but also an 
+ important influence on innovations in science\, engineering\, math and mor
+ e. See works from leading origami artists\, including Michael G. LaFosse.\
+ n\nListed as: Wed\, Dec 9\, 2026 – Sun\, Sep 17\, 2028\n\nRegister / tic
+ kets: https://www.pem.org/exhibitions/origami-unfolded\n\nJSB page: https:
+ //www.japansocietyboston.org/event-details/origami-unfolded-2
+URL:https://www.japansocietyboston.org/event-details/origami-unfolded-2
+STATUS:CONFIRMED
+LOCATION:Peabody Essex Museum\, 161 Essex St\, Salem\, MA 01970\, USA
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0be2edbd458827aa@jsb-events-feed
+DTSTAMP:20261231T201228Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270125
+SUMMARY:Culinary Adventure in Tokyo\, Japan
+DESCRIPTION:This weeklong Tokyo retreat offers a food-focused travel experi
+ ence led by Chef Debbie and sake educator Marina. The trip includes tastin
+ gs\, cooking\, and cultural activities designed for travelers interested i
+ n Japanese cuisine and sake.\n\nListed as: Sun\, Jan 17\, 2027 – Sun\, J
+ an 24\, 2027\n\nRegister / tickets: https://www.theeffortlesskitchen.com/t
+ okyo-2027?fbclid=IwdGRjcAQOiBBjbGNrBA6ICmV4dG4DYWVtAjExAHNydGMGYXBwX2lkDDM
+ 1MDY4NTUzMTcyOAABHn1t9xWp78CCGAu_V_3QFBxm9jwQaKGktBTAD8iYMZ-ItgNmVF3xoxtFw
+ _Bs_aem_pCXASvet4gCbp7a-UynGcg\n\nJSB page: https://www.japansocietyboston
+ .org/event-details/culinary-adventure-in-tokyo-japan
+URL:https://www.japansocietyboston.org/event-details/culinary-adventure-in-
+ tokyo-japan
+STATUS:CONFIRMED
+LOCATION:Japan
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ee76e3d107e1ac28-opens@jsb-events-feed
+DTSTAMP:20261231T201228Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270126
+DTEND;VALUE=DATE:20270127
+SUMMARY:Opens: Keiken: No Moon is Mine
+DESCRIPTION:Bringing together two major installations\, the exhibition imme
+ rses audiences in speculative worlds where the boundaries between the phys
+ ical and digital\, the human and non-human\, and the individual and collec
+ tive begin to dissolve.\n\nListed as: Tue\, Jan 26\, 2027 – Sat\, Mar 27
+ \, 2027\n\nRegister / tickets: https://emersoncontemporary.org/event/keike
+ n/\n\nJSB page: https://www.japansocietyboston.org/event-details/keiken-no
+ -moon-is-mine
+URL:https://www.japansocietyboston.org/event-details/keiken-no-moon-is-mine
+STATUS:CONFIRMED
+LOCATION:Emerson College Media Art Gallery\, 25 Avery St\, Boston\, MA 0211
+ 1\, USA
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ee76e3d107e1ac28-closing@jsb-events-feed
+DTSTAMP:20261231T201228Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270321
+DTEND;VALUE=DATE:20270328
+SUMMARY:Last week: Keiken: No Moon is Mine
+DESCRIPTION:Bringing together two major installations\, the exhibition imme
+ rses audiences in speculative worlds where the boundaries between the phys
+ ical and digital\, the human and non-human\, and the individual and collec
+ tive begin to dissolve.\n\nListed as: Tue\, Jan 26\, 2027 – Sat\, Mar 27
+ \, 2027\n\nRegister / tickets: https://emersoncontemporary.org/event/keike
+ n/\n\nJSB page: https://www.japansocietyboston.org/event-details/keiken-no
+ -moon-is-mine
+URL:https://www.japansocietyboston.org/event-details/keiken-no-moon-is-mine
+STATUS:CONFIRMED
+LOCATION:Emerson College Media Art Gallery\, 25 Avery St\, Boston\, MA 0211
+ 1\, USA
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:c87998b71d90acda-opens@jsb-events-feed
+DTSTAMP:20261231T201228Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270313
+DTEND;VALUE=DATE:20270314
+SUMMARY:Opens: Discover Japan by Sea: PONANT Chartered by Hankyu Travel
+DESCRIPTION:[JSB Member Discount] In Spring 2027\, see Japan the way few tr
+ avelers do – aboard PONANT’s elegant small ships chartered by Hankyu T
+ ravel\, one of Japan’s most trusted travel companies. Guests enjoy Frenc
+ h-inspired luxury on board\, warm Japanese hospitality\, and guided cultur
+ al experiences ashore.\n\nListed as: Sat\, Mar 13\, 2027 – Sun\, Apr 18\
+ , 2027\n\nRegister / tickets: https://www.hankyu-travel.com/english/e-book
+ /pdf/en_Brochure.pdf\n\nJSB page: https://www.japansocietyboston.org/event
+ -details/discover-japan-by-sea-ponant-chartered-by-hankyu-travel
+URL:https://www.japansocietyboston.org/event-details/discover-japan-by-sea-
+ ponant-chartered-by-hankyu-travel
+STATUS:CONFIRMED
+LOCATION:Japan
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:c87998b71d90acda-closing@jsb-events-feed
+DTSTAMP:20261231T201228Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270412
+DTEND;VALUE=DATE:20270419
+SUMMARY:Last week: Discover Japan by Sea: PONANT Chartered by Hankyu Travel
+DESCRIPTION:[JSB Member Discount] In Spring 2027\, see Japan the way few tr
+ avelers do – aboard PONANT’s elegant small ships chartered by Hankyu T
+ ravel\, one of Japan’s most trusted travel companies. Guests enjoy Frenc
+ h-inspired luxury on board\, warm Japanese hospitality\, and guided cultur
+ al experiences ashore.\n\nListed as: Sat\, Mar 13\, 2027 – Sun\, Apr 18\
+ , 2027\n\nRegister / tickets: https://www.hankyu-travel.com/english/e-book
+ /pdf/en_Brochure.pdf\n\nJSB page: https://www.japansocietyboston.org/event
+ -details/discover-japan-by-sea-ponant-chartered-by-hankyu-travel
+URL:https://www.japansocietyboston.org/event-details/discover-japan-by-sea-
+ ponant-chartered-by-hankyu-travel
+STATUS:CONFIRMED
+LOCATION:Japan
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:9186bf1c7659e6ee@jsb-events-feed
+DTSTAMP:20261231T201228Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270525
+DTEND;VALUE=DATE:20270601
+SUMMARY:Japan-America Grassroots Summit in Kochi
+DESCRIPTION:Be part of a delegation of Americans welcomed to Kochi Prefectu
+ re in 2027 for homestays and cultural activities through which participant
+ s can experience local communities firsthand\, discovering their people\, 
+ traditions\, and everyday life.\n\nListed as: Tue\, May 25\, 2027 – Mon\
+ , May 31\, 2027\n\nRegister / tickets: https://www.grassrootssummit.net/20
+ 27-kochi-summit/\n\nJSB page: https://www.japansocietyboston.org/event-det
+ ails/japan-america-grassroots-summit-in-kochi
+URL:https://www.japansocietyboston.org/event-details/japan-america-grassroo
+ ts-summit-in-kochi
+STATUS:CONFIRMED
+LOCATION:Kochi\, Kochi\, Japan
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
