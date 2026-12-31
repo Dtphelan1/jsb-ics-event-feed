@@ -1,4 +1,5 @@
 """The daily email: deciding what is in it, laying it out, and sending it through Resend."""
+
 import hashlib
 import html
 import json
@@ -16,21 +17,27 @@ from .events import dedupe, display_title, end_of, say_when, start_of, wants_ema
 def email_when(ev) -> str:
     """The day/time line, led by a sun (starts in the workday) or a sunset (starts after it)."""
     text, start = say_when(ev), start_of(ev)
-    if not re.search(r"\d:\d\d [AP]M", text):       # all-day, or a range shown without times
+    if not re.search(r"\d:\d\d [AP]M", text):  # all-day, or a range shown without times
         return text
     return f"{'☀️' if start.hour < WORKDAY_END else '🌇'} {text}"
 
 
 def email_title(title: str) -> str:
     """The title, followed by an emoji if it is one of the recurring clubs."""
-    return title + "".join(f" {emoji}" for pattern, emoji in TITLE_EMOJI.items() if re.search(pattern, title, re.I))
+    return title + "".join(
+        f" {emoji}" for pattern, emoji in TITLE_EMOJI.items() if re.search(pattern, title, re.IGNORECASE)
+    )
 
 
 def map_url(location: str) -> str | None:
     """Google Maps search for a street address or "venue, town"; None for "Online" or "Japan"."""
-    if "," not in location or re.match(r"online\b", location, re.I):
+    if "," not in location or re.match(r"online\b", location, re.IGNORECASE):
         return None
     return "https://www.google.com/maps/search/?" + urllib.parse.urlencode({"api": 1, "query": location})
+
+
+def count(n: int, word: str) -> str:
+    return f"{n} {word}" + ("" if n == 1 else "s")
 
 
 def compose(state: dict, now: datetime) -> tuple[str, str] | None:
@@ -40,12 +47,14 @@ def compose(state: dict, now: datetime) -> tuple[str, str] | None:
     live.sort(key=lambda e: e["start"])
     active = [e for e in live if not e["cancelled"]]
     new = [e for e in active if not e["announced"]]
-    due = [e for e in active if e["announced"] and not e["reminded"]
-           and 0 < (start_of(e).date() - today).days <= REMIND_DAYS]
+    due = [
+        e
+        for e in active
+        if e["announced"] and not e["reminded"] and 0 < (start_of(e).date() - today).days <= REMIND_DAYS
+    ]
     changed = [e for e in live if e["changes"]]
     unreadable = [s for s, u in state["unreadable"].items() if not u["reported"]]
     welcome = not state["welcomed"]
-    count = lambda n, word: f"{n} {word}" + ("" if n == 1 else "s")
 
     body, subject = [], []
     if welcome:
@@ -68,22 +77,27 @@ def compose(state: dict, now: datetime) -> tuple[str, str] | None:
     for heading, items, extra in body:
         out.append(f'<h2 style="font-size:17px;margin:24px 0 8px">{e(heading)}</h2>')
         groups: dict[tuple[str, str], list[dict]] = {}
-        for ev in sorted(items, key=lambda ev: ev["host"] != "jsb"):    # JSB first, each still by date
+        for ev in sorted(items, key=lambda ev: ev["host"] != "jsb"):  # JSB first, each still by date
             groups.setdefault((ev["host"], display_title(ev)), []).append(ev)
         section = None
         for (host, title), dates in groups.items():
             if host != section:
                 section = host
-                out.append('<h3 style="font-size:14px;color:#555;border-bottom:1px solid #ddd;'
-                           f'margin:20px 0 10px;padding-bottom:4px">{e(FEEDS[host][0])}</h3>')
+                out.append(
+                    '<h3 style="font-size:14px;color:#555;border-bottom:1px solid #ddd;'
+                    f'margin:20px 0 10px;padding-bottom:4px">{e(FEEDS[host][0])}</h3>'
+                )
             ev = dates[0]
-            out.append(f'<p style="margin:0 0 16px"><a href="{e(ev["url"], True)}" '
-                       f'style="color:#b3141c;font-weight:600;text-decoration:none">{e(email_title(title))}</a><br>')
+            out.append(
+                f'<p style="margin:0 0 16px"><a href="{e(ev["url"], True)}" '
+                f'style="color:#b3141c;font-weight:600;text-decoration:none">{e(email_title(title))}</a><br>'
+            )
             out.append("<br>".join(e(email_when(d)) for d in dates))
             if ev["location"]:
                 link = map_url(ev["location"])
-                out.append(f"<br>{e(ev['location'])}"
-                           + (f' - <a href="{e(link, True)}">Google Maps</a>' if link else ""))
+                out.append(
+                    f"<br>{e(ev['location'])}" + (f' - <a href="{e(link, True)}">Google Maps</a>' if link else "")
+                )
             if extra:
                 out += [f"<br><b>{e(c)}</b>" for d in dates for c in d["changes"]]
             if ev["deadline"]:
@@ -99,23 +113,37 @@ def compose(state: dict, now: datetime) -> tuple[str, str] | None:
         subject = subject or [f"{count(len(unreadable), 'page')} could not be read"]
         out.append('<h2 style="font-size:17px;margin:24px 0 8px">Pages the feed could not read</h2>')
         out += [f'<p><a href="{SITE}{DETAILS}{e(s, True)}">{e(s)}</a></p>' for s in unreadable]
-    out.append(f'<p style="color:#777;font-size:13px">Unofficial feed of <a href="{LISTING_URL}">'
-               "japansocietyboston.org/events</a>.</p></div>")
+    out.append(
+        f'<p style="color:#777;font-size:13px">Unofficial feed of <a href="{LISTING_URL}">'
+        "japansocietyboston.org/events</a>.</p></div>"
+    )
     return "JSB: " + ", ".join(subject), "\n".join(out)
 
 
 def send_email(subject: str, body: str) -> None:
     """Send through Resend. Raises on failure."""
-    payload = {"from": os.environ.get("EMAIL_FROM") or "JSB events <onboarding@resend.dev>",
-               "to": [os.environ["EMAIL_TO"]], "subject": subject, "html": body}
+    payload = {
+        "from": os.environ.get("EMAIL_FROM") or "JSB events <onboarding@resend.dev>",
+        "to": [os.environ["EMAIL_TO"]],
+        "subject": subject,
+        "html": body,
+    }
     data = json.dumps(payload).encode()
-    req = urllib.request.Request("https://api.resend.com/emails", data=data, method="POST", headers={
-        "Authorization": f"Bearer {os.environ['RESEND_API_KEY']}", "Content-Type": "application/json",
-        "User-Agent": USER_AGENT, "Idempotency-Key": hashlib.sha256(data).hexdigest()})
+    req = urllib.request.Request(
+        "https://api.resend.com/emails",
+        data=data,
+        method="POST",
+        headers={
+            "Authorization": f"Bearer {os.environ['RESEND_API_KEY']}",
+            "Content-Type": "application/json",
+            "User-Agent": USER_AGENT,
+            "Idempotency-Key": hashlib.sha256(data).hexdigest(),
+        },
+    )
     try:
         with urllib.request.urlopen(req, timeout=30) as resp:
             resp.read()
     except urllib.error.HTTPError as err:
         detail = err.read().decode("utf-8", "replace")[:300]
-        detail = re.sub(r"[^\s\"'(<]+@[^\s\"')>]+", "[address]", detail)     # run logs are public
+        detail = re.sub(r"[^\s\"'(<]+@[^\s\"')>]+", "[address]", detail)  # run logs are public
         raise RuntimeError(f"Resend returned {err.code}: {detail}") from err

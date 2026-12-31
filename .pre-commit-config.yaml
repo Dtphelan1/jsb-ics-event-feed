@@ -1,0 +1,29 @@
+# Runs on each commit once `uv run pre-commit install` has been run, and on GitHub for each push to main.
+# Run everything by hand with: uv run pre-commit run --all-files
+repos:
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: lint Python (ruff)
+        entry: uv run --locked ruff check --fix
+        language: system
+        types: [python]
+        require_serial: true
+      - id: ruff-format
+        name: format Python (ruff)
+        entry: uv run --locked ruff format
+        language: system
+        types: [python]
+        require_serial: true
+      - id: prettier
+        name: format HTML, Markdown and YAML (prettier)
+        entry: prettier --write --ignore-unknown
+        language: node # pre-commit installs Prettier, and Node if it is missing
+        additional_dependencies: ["prettier@3.10.3"]
+        files: \.(html|md|ya?ml)$
+      - id: pytest
+        name: run the tests (pytest)
+        entry: uv run --locked pytest -q
+        language: system
+        pass_filenames: false
+        always_run: true

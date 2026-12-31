@@ -1,4 +1,5 @@
 """Comparing the site with what we knew yesterday. Takes the old state and returns the new one."""
+
 import hashlib
 import time
 from datetime import datetime, timedelta
@@ -15,9 +16,16 @@ def merge(old: dict | None, new: dict, now: datetime, first_run: bool) -> dict:
     days_left = (start_of(new).date() - today).days
     if old is None:
         slug = new["url"].split(DETAILS, 1)[1]
-        return {**new, "uid": hashlib.sha1(slug.encode()).hexdigest()[:16], "sequence": 0,
-                "changed_at": now.isoformat(), "first_seen": today.isoformat(),
-                "announced": first_run, "reminded": days_left <= REMIND_DAYS, "changes": []}
+        return {
+            **new,
+            "uid": hashlib.sha1(slug.encode(), usedforsecurity=False).hexdigest()[:16],
+            "sequence": 0,
+            "changed_at": now.isoformat(),
+            "first_seen": today.isoformat(),
+            "announced": first_run,
+            "reminded": days_left <= REMIND_DAYS,
+            "changes": [],
+        }
     ev = {**old, **new}
     differs = [k for k in new if new[k] != old.get(k)]
     if not differs:
@@ -42,7 +50,7 @@ def update(state: dict, now: datetime, get=fetch, delay: float = FETCH_DELAY, lo
     today = now.astimezone(TZ).date()
     first_run = not state.get("last_run")
     old_events = state.get("events", {})
-    seen = dict(state.get("seen", {}))      # slug -> lastmod for pages needing no refetch
+    seen = dict(state.get("seen", {}))  # slug -> lastmod for pages needing no refetch
     unreadable = dict(state.get("unreadable", {}))
     source = get(SITEMAP_URL)
     sitemap = parse_sitemap(source) if source else {}
@@ -59,10 +67,10 @@ def update(state: dict, now: datetime, get=fetch, delay: float = FETCH_DELAY, lo
     for slug, info in sitemap.items():
         known = old_events.get(slug)
         if known and end_of(known) > now:
-            todo.append(slug)                       # upcoming: recheck daily
+            todo.append(slug)  # upcoming: recheck daily
         elif known or slug in seen:
             if info["lastmod"] > (seen[slug] if slug in seen else known.get("lastmod", "")):
-                todo.append(slug)                   # past, but edited
+                todo.append(slug)  # past, but edited
         elif not info["lastmod"] or info["lastmod"] >= cutoff:
             todo.append(slug)
         else:
@@ -91,7 +99,7 @@ def update(state: dict, now: datetime, get=fetch, delay: float = FETCH_DELAY, lo
             failures[slug] = str(err)
             continue
         has_image = new.pop("has_image") or info["has_image"]
-        if new["start"] is None:                    # "date TBD": look again tomorrow
+        if new["start"] is None:  # "date TBD": look again tomorrow
             if slug in events:
                 failures[slug] = "date changed to TBD"
             else:
@@ -102,7 +110,7 @@ def update(state: dict, now: datetime, get=fetch, delay: float = FETCH_DELAY, lo
         new["host"] = "jsb" if hosted else "partners"
         old = old_events.get(slug)
         if old is None and end_of(new) <= now:
-            seen[slug] = info["lastmod"]            # already over when first seen
+            seen[slug] = info["lastmod"]  # already over when first seen
             continue
         # lastmod alone is not a change worth bumping the calendar entry for
         if old:
@@ -121,7 +129,7 @@ def update(state: dict, now: datetime, get=fetch, delay: float = FETCH_DELAY, lo
     for slug in gone:
         lost = events.pop(slug)
         twin = next((s for s, e in events.items() if e["title"] == lost["title"] and e["start"] == lost["start"]), None)
-        if twin:    # page was renamed: keep its identity and history, say nothing
+        if twin:  # page was renamed: keep its identity and history, say nothing
             keep = ("uid", "first_seen", "announced", "reminded")
             events[twin].update({k: lost[k] for k in keep}, sequence=lost["sequence"] + 1)
         elif wants_email(lost) and lost["announced"]:
@@ -131,9 +139,15 @@ def update(state: dict, now: datetime, get=fetch, delay: float = FETCH_DELAY, lo
     for slug, err in failures.items():
         kept[slug] = unreadable.get(slug) or {"error": err, "reported": False}
         log(f"warning: could not read {slug}: {err}")
-    return {"last_run": now.isoformat(timespec="seconds"), "sitemap_size": len(sitemap),
-            "welcomed": state.get("welcomed", False), "events": dict(sorted(events.items())),
-            "seen": dict(sorted(seen.items())), "removed": removed, "unreadable": kept}
+    return {
+        "last_run": now.isoformat(timespec="seconds"),
+        "sitemap_size": len(sitemap),
+        "welcomed": state.get("welcomed", False),
+        "events": dict(sorted(events.items())),
+        "seen": dict(sorted(seen.items())),
+        "removed": removed,
+        "unreadable": kept,
+    }
 
 
 def mark_sent(state: dict, now: datetime) -> None:

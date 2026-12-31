@@ -1,10 +1,11 @@
 """What an event is: its times, which feed it belongs in, and how it reads. Events are plain dicts."""
+
 import re
 from datetime import datetime, timedelta
 
 from .config import BANNER_MAX, DEFAULT_HOURS, SESSIONS_MAX, SINGLE_MAX, TZ
 
-CANCELLED = re.compile(r"^\W*(?:event )?cancell?ed\b|\(cancell?ed\)|event (?:is|has been) cancell?ed", re.I)
+CANCELLED = re.compile(r"^\W*(?:event )?cancell?ed\b|\(cancell?ed\)|event (?:is|has been) cancell?ed", re.IGNORECASE)
 
 
 def start_of(ev) -> datetime:
@@ -45,11 +46,16 @@ def display_title(ev) -> str:
     return prefix + ("[Members] " if ev["members"] else "") + ev["title"]
 
 
+def day(when: datetime) -> str:
+    return f"{when:%a, %b} {when.day}, {when.year}"
+
+
+def clock(when: datetime) -> str:
+    return f"{when:%I:%M %p}".lstrip("0")
+
+
 def say_when(ev) -> str:
-    start, end = start_of(ev), end_of(ev)
-    day = lambda d: f"{d:%a, %b} {d.day}, {d.year}"
-    clock = lambda d: f"{d:%I:%M %p}".lstrip("0")
-    kind = shape(ev)
+    start, end, kind = start_of(ev), end_of(ev), shape(ev)
     if start.time() == datetime.min.time() and (end.hour, end.minute) == (23, 59):
         return day(start) if start.date() == end.date() else f"{day(start)} – {day(end)}"
     if kind == "single":

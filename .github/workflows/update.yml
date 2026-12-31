@@ -29,6 +29,11 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
+      - uses: astral-sh/setup-uv@v10.4.2 # this action has no moving v10 tag
+
+      # A failure here stops the run before anything is read, written or sent.
+      - name: Preflight tests
+        run: uv run --locked pytest
 
       - name: Dry run
         if: inputs.dry_run
@@ -54,6 +59,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add state public
           git diff --cached --quiet || git commit -m "Update feeds"
+          # Take in anything pushed during the run. A rejected push would lose the record of the email just sent.
+          git pull --rebase origin main
           git push
 
       - uses: actions/upload-pages-artifact@v5

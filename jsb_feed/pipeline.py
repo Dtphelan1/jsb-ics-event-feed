@@ -1,4 +1,5 @@
 """One whole run: load state, read the site, write the feeds, send the email, save state."""
+
 import json
 import os
 from datetime import datetime
@@ -12,13 +13,18 @@ from .tracker import mark_sent, update
 from .web import SiteProblem, fetch
 
 
+def cell(text: str) -> str:
+    return text.replace("|", "\\|")
+
+
 def report(state: dict) -> str:
     """Markdown table of every event, for the run log."""
     rows = ["| Feed | When | Event | Where | Sign-up note |", "|---|---|---|---|---|"]
-    cell = lambda t: t.replace("|", "\\|")
     for ev in sorted(dedupe(state["events"]), key=lambda e: e["start"]):
-        rows.append(f"| {feed_of(ev)} | {cell(say_when(ev))} | [{cell(display_title(ev))}]({ev['url']}) "
-                    f"| {cell(ev['location'])} | {cell(ev['deadline'])} |")
+        rows.append(
+            f"| {feed_of(ev)} | {cell(say_when(ev))} | [{cell(display_title(ev))}]({ev['url']}) "
+            f"| {cell(ev['location'])} | {cell(ev['deadline'])} |"
+        )
     for slug, item in state["unreadable"].items():
         rows.append(f"| **not read** | | {slug} | | {cell(item['error'])} |")
     return "\n".join(rows)
@@ -60,7 +66,7 @@ def run(root: Path, now: datetime, dry_run=False, get=fetch, send=send_email, de
             send(*message)
             print(f"Sent: {message[0]}")
             mark_sent(state, now)
-        except Exception as err:    # keep the feed update; retry the email next run
+        except Exception as err:  # keep the feed update; retry the email next run
             print(f"::error::Email failed and will be retried next run: {err}")
             status = 2
     write_atomic(state_file, json.dumps(state, ensure_ascii=False, indent=1) + "\n")

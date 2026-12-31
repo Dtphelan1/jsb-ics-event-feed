@@ -1,0 +1,46 @@
+# Checks each push to main, then publishes public/ with the feeds as last saved. It never reads JSB's site or
+# sends email. The daily run's own commits do not start it, because GitHub ignores pushes made by an action.
+name: Check and publish
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - uses: astral-sh/setup-uv@v10.4.2 # this action has no moving v10 tag
+      - name: Lint, format and test
+        run: uv run --locked pre-commit run --all-files --show-diff-on-failure
+
+  publish:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: update-feeds # take turns with the daily run
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      # The latest main, not the pushed commit: the daily run may have saved newer feeds while this waited.
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: public
+      - uses: actions/deploy-pages@v5
+        id: deploy

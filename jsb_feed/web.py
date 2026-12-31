@@ -1,4 +1,5 @@
 """Fetching pages, and the error that means the site cannot be trusted today."""
+
 import time
 import urllib.error
 import urllib.request

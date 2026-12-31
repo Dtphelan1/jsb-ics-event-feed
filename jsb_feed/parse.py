@@ -1,4 +1,5 @@
 """Reading the site's pages: event pages, the sitemap and the /events listing. No network, no state."""
+
 import html
 import json
 import re
@@ -10,9 +11,31 @@ from .config import DETAILS, SITE, TZ
 from .events import CANCELLED
 from .web import SiteProblem
 
-BLOCK_TAGS = {"p", "h1", "h2", "h3", "h4", "h5", "h6", "li", "ul", "ol", "div", "section",
-              "article", "header", "footer", "main", "nav", "button", "br", "figure", "table",
-              "tr", "td"}
+BLOCK_TAGS = {
+    "p",
+    "h1",
+    "h2",
+    "h3",
+    "h4",
+    "h5",
+    "h6",
+    "li",
+    "ul",
+    "ol",
+    "div",
+    "section",
+    "article",
+    "header",
+    "footer",
+    "main",
+    "nav",
+    "button",
+    "br",
+    "figure",
+    "table",
+    "tr",
+    "td",
+}
 SKIP_TAGS = {"script", "style", "noscript", "svg", "template"}
 
 
@@ -91,7 +114,8 @@ _TIME = r"(?:\d{1,2}:\d{2} ?[AaPp]\.?[Mm]\.?)"
 _ZONE = r"(?: (?P<{}>[A-Z]{{2,4}}(?:[+-]\d{{1,2}}(?::\d{{2}})?)?))?"
 WHEN = re.compile(
     rf"(?P<d1>{_DATE})(?:,? (?:at )?(?P<t1>{_TIME}){_ZONE.format('z1')})?"
-    rf"(?: ?[–—-] ?(?:(?P<d2>{_DATE})(?:,? )?)?(?P<t2>{_TIME})?{_ZONE.format('z2')})?")
+    rf"(?: ?[–—-] ?(?:(?P<d2>{_DATE})(?:,? )?)?(?P<t2>{_TIME})?{_ZONE.format('z2')})?"
+)
 EASTERN = {None, "EST", "EDT", "ET"}
 
 
@@ -117,7 +141,7 @@ def parse_when(text: str) -> tuple[datetime, datetime | None] | None:
     m = WHEN.search(clean(text))
     if not m:
         return None
-    if not m["t1"]:     # date only: treat as all day
+    if not m["t1"]:  # date only: treat as all day
         start = _moment(m["d1"], "12:00 AM", None)
         return start, _moment(m["d2"] or m["d1"], "11:59 PM", None)
     start = _moment(m["d1"], m["t1"], m["z1"] or m["z2"])
@@ -133,7 +157,7 @@ def parse_when(text: str) -> tuple[datetime, datetime | None] | None:
 
 def _iso(value) -> datetime | None:
     try:
-        parsed = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+        parsed = datetime.fromisoformat(str(value))
     except ValueError:
         return None
     return parsed.astimezone(TZ) if parsed.tzinfo else parsed.replace(tzinfo=TZ)
@@ -141,13 +165,22 @@ def _iso(value) -> datetime | None:
 
 # --------------------------------------------------------------- event pages
 
-BUTTONS = re.compile(r"^(register( now)?|rsvp|buy tickets?|get tickets?|learn more|read more|details|"
-                     r"see other events|join|tickets?|share|show map|view map|last available date|\|)$", re.I)
-MEMBERS = re.compile(r"members[- ]only\b|open to (?:current )?(?:JSB )?members only"
-                     r"|limited to Japan Society of Boston members", re.I)
-DEADLINE = re.compile(r"[^.!?]*\b(?:registration (?:closes|deadline|ends)|(?:register|rsvp|sign up|apply) by"
-                      r"|deadline to (?:register|apply|sign up)|application deadline)\b[^.!?]*[.!?]?", re.I)
-TBD = re.compile(r"\b(?:date|time)\b.*\bTBD\b|\bTBD\b.*\b(?:date|time)\b|^TBD$", re.I)
+BUTTONS = re.compile(
+    r"^(register( now)?|rsvp|buy tickets?|get tickets?|learn more|read more|details|"
+    r"see other events|join|tickets?|share|show map|view map|last available date|\|)$",
+    re.IGNORECASE,
+)
+MEMBERS = re.compile(
+    r"members[- ]only\b|open to (?:current )?(?:JSB )?members only"
+    r"|limited to Japan Society of Boston members",
+    re.IGNORECASE,
+)
+DEADLINE = re.compile(
+    r"[^.!?]*\b(?:registration (?:closes|deadline|ends)|(?:register|rsvp|sign up|apply) by"
+    r"|deadline to (?:register|apply|sign up)|application deadline)\b[^.!?]*[.!?]?",
+    re.IGNORECASE,
+)
+TBD = re.compile(r"\b(?:date|time)\b.*\bTBD\b|\bTBD\b.*\b(?:date|time)\b|^TBD$", re.IGNORECASE)
 
 
 def parse_json_ld(page: Page) -> dict | None:
@@ -167,8 +200,9 @@ def parse_event(source: str, url: str) -> dict:
     """Parse one event page. Raises ValueError if no usable date is found."""
     page = Page(source)
     heading = next((i for i, (tag, _) in enumerate(page.blocks) if tag == "h1"), None)
-    where = next((i for i, (_, t) in enumerate(page.blocks)
-                  if re.fullmatch(r"time (?:&|and) location", t, re.I)), None)
+    where = next(
+        (i for i, (_, t) in enumerate(page.blocks) if re.fullmatch(r"time (?:&|and) location", t, re.IGNORECASE)), None
+    )
     ld = parse_json_ld(page) or {}
     title = page.blocks[heading][1] if heading is not None else clean(html.unescape(str(ld.get("name") or "")))
     if not title:
@@ -178,24 +212,24 @@ def parse_event(source: str, url: str) -> dict:
     if where is not None:
         section, tail = [], []
         target = section
-        for _, text in page.blocks[where + 1:]:
-            if text.startswith("< Back") or text.startswith("©") or text == "Share this event":
+        for _, text in page.blocks[where + 1 :]:
+            if text.startswith(("< Back", "©")) or text == "Share this event":
                 break
-            if re.fullmatch(r"about the event", text, re.I):
+            if re.fullmatch(r"about the event", text, re.IGNORECASE):
                 target = tail
                 continue
             target.append(text)
         for i, text in enumerate(section[:4]):
             when = parse_when(text)
             if when:
-                location = next((t for t in section[i + 1:] if not BUTTONS.match(t)), "")
+                location = next((t for t in section[i + 1 :] if not BUTTONS.match(t)), "")
                 break
         tbd = when is None and any(TBD.search(t) for t in section[:3])
         about = "\n".join(tail)
         if heading is not None and heading < where:
-            candidates = [t for _, t in page.blocks[heading + 1:where] if not BUTTONS.match(t)]
+            candidates = [t for _, t in page.blocks[heading + 1 : where] if not BUTTONS.match(t)]
             intro = max(candidates, key=len, default="")
-            if len(intro) < 40:     # only the short date and venue lines
+            if len(intro) < 40:  # only the short date and venue lines
                 intro = ""
     if when is None and _iso(ld.get("startDate")):
         when = _iso(ld["startDate"]), _iso(ld.get("endDate"))
@@ -210,8 +244,13 @@ def parse_event(source: str, url: str) -> dict:
 
     register = ""
     for position, text, href in page.links:
-        if heading is not None and position > heading and href.startswith(("http://", "https://")) \
-                and (where is None or position <= where) and DETAILS not in href:
+        if (
+            heading is not None
+            and position > heading
+            and href.startswith(("http://", "https://"))
+            and (where is None or position <= where)
+            and DETAILS not in href
+        ):
             register = href
             break
     deadline = DEADLINE.search(f"{intro}\n{about}".replace("\n", " \n"))
@@ -232,11 +271,12 @@ def parse_event(source: str, url: str) -> dict:
 
 # --------------------------------------------------------------- index pages
 
+
 def parse_sitemap(source: str) -> dict[str, dict]:
     """slug -> {lastmod, has_image}. Merges the '/form' twin that Wix lists for some events."""
     out: dict[str, dict] = {}
     try:
-        root = ET.fromstring(source.encode("utf-8"))
+        root = ET.fromstring(source.encode("utf-8"))  # noqa: S314 - JSB's own sitemap, over https
     except ET.ParseError as err:
         raise SiteProblem(f"sitemap is not valid XML: {err}") from err
     for node in root.findall("{*}url"):

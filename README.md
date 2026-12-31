@@ -53,6 +53,11 @@ With [uv](https://docs.astral.sh/uv/) installed:
     uv sync                      # set up the environment
     uv run jsb-feed --dry-run    # print what the site lists; writes and sends nothing
     uv run pytest                # run the tests
+    uv run pre-commit install    # format, lint and test on each commit
+    uv run pre-commit run --all-files    # the same checks, by hand
+
+The checks are Ruff for Python, Prettier for HTML, Markdown and YAML, and the tests. GitHub runs them on each push
+to `main`, and publishes the landing page if they pass. The daily run starts with the tests too.
 
 A dry run reads several hundred pages with a pause after each, so it takes a few minutes. Without
 `--dry-run` it updates `state/` and `public/` in the current folder, or in the one given with `--root`.
