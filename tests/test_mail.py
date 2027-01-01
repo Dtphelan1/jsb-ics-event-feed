@@ -31,7 +31,10 @@ def test_email_sections_by_host(world):
     [
         ("Mar 20, 2027, 3:59 PM", "☀️ Sat, Mar 20, 2027, 3:59 PM"),
         ("Mar 20, 2027, 4:00 PM", "🌇 Sat, Mar 20, 2027, 4:00 PM"),
-        ("Mar 20, 2027, 9:00 AM – Mar 21, 2027, 6:00 PM", "☀️ Sat, Mar 20, 2027 – Sun, Mar 21, 2027, 9:00 AM"),
+        (
+            "Mar 20, 2027, 9:00 AM – Mar 21, 2027, 6:00 PM",
+            "☀️ Sat, Mar 20, 2027 – Sun, Mar 21, 2027, 9:00 AM",
+        ),
         ("Mar 20, 2027, 12:00 AM – 11:59 PM", "Sat, Mar 20, 2027"),
     ],
 )

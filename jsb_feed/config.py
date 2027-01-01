@@ -19,7 +19,8 @@ BANNER_MAX = timedelta(days=14)  # up to this long, show an all-day banner
 FIRST_RUN_LOOKBACK = 400  # days; older pages are ignored on the first run
 FETCH_DELAY = 1.0  # seconds between page requests
 
-TITLE_EMOJI = {  # added after matching titles in the email
+# added after matching titles in the email
+TITLE_EMOJI = {
     r"\bbook club\b": "📖",
     r"\b(?:film|movie) club\b": "🎬",
 }

@@ -2,12 +2,19 @@
 
 from datetime import UTC, datetime, timedelta
 
-from .config import DEFAULT_HOURS, FEEDS, REMIND_DAYS, TZ
-from .events import display_title, end_of, say_when, shape, start_of, wants_email
+from jsb_feed.config import DEFAULT_HOURS, FEEDS, REMIND_DAYS, TZ
+from jsb_feed.events import display_title, end_of, say_when, shape, start_of, wants_email
 
 
 def ics_escape(text: str) -> str:
-    return text.replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\r", "").replace("\n", "\\n")
+    """Escape the characters that have a meaning in iCalendar values."""
+    return (
+        text.replace("\\", "\\\\")
+        .replace(";", "\\;")
+        .replace(",", "\\,")
+        .replace("\r", "")
+        .replace("\n", "\\n")
+    )
 
 
 def fold(line: str) -> str:
@@ -24,11 +31,17 @@ def fold(line: str) -> str:
 
 
 def utc(when: datetime) -> str:
+    """Format a time as iCalendar UTC, like "20270403T230000Z"."""
     return when.astimezone(UTC).strftime("%Y%m%dT%H%M%SZ")
 
 
 def calendar_entries(ev) -> list[dict]:
-    """Expand an event to calendar entries: dicts of suffix, title, start, end (date or datetime)."""
+    """Expand an event to the calendar entries that show it.
+
+    Returns:
+        Dicts of suffix, title, start and end. Start and end are dates for all-day entries and
+        datetimes for the rest. The suffix tells apart entries that share an event's uid.
+    """
     start, end, title, kind = start_of(ev), end_of(ev), display_title(ev), shape(ev)
     all_day = start.time() == datetime.min.time() and (end.hour, end.minute) == (23, 59)
     one = timedelta(days=1)
@@ -49,11 +62,17 @@ def calendar_entries(ev) -> list[dict]:
         return [dict(suffix="", title=title, start=start.date(), end=end.date() + one)]
     return [
         dict(suffix="-opens", title=f"Opens: {title}", start=start.date(), end=start.date() + one),
-        dict(suffix="-closing", title=f"Last week: {title}", start=end.date() - 6 * one, end=end.date() + one),
+        dict(
+            suffix="-closing",
+            title=f"Last week: {title}",
+            start=end.date() - 6 * one,
+            end=end.date() + one,
+        ),
     ]
 
 
 def describe(ev) -> str:
+    """Write the description shown when a calendar entry is opened."""
     parts = [ev["intro"]]
     if ev["deadline"]:
         parts.append(f"Sign-up note: {ev['deadline']}")
@@ -68,6 +87,7 @@ def describe(ev) -> str:
 
 
 def build_ics(feed: str, events: list[dict]) -> str:
+    """Write one feed, a key of FEEDS, as the text of an .ics file."""
     name, about = FEEDS[feed]
     lines = [
         "BEGIN:VCALENDAR",
@@ -84,7 +104,11 @@ def build_ics(feed: str, events: list[dict]) -> str:
     for ev in sorted(events, key=lambda e: (e["start"], e["uid"])):
         for entry in calendar_entries(ev):
             whole = not isinstance(entry["start"], datetime)
-            stamp = (lambda k, d: f"{k};VALUE=DATE:{d:%Y%m%d}") if whole else (lambda k, d: f"{k}:{utc(d)}")
+            stamp = (
+                (lambda k, d: f"{k};VALUE=DATE:{d:%Y%m%d}")
+                if whole
+                else (lambda k, d: f"{k}:{utc(d)}")
+            )
             lines += [
                 "BEGIN:VEVENT",
                 f"UID:{ev['uid']}{entry['suffix']}@jsb-events-feed",

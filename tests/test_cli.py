@@ -2,7 +2,7 @@
 
 import pytest
 
-from jsb_feed import __main__ as cli
+from jsb_feed import cli
 
 
 @pytest.fixture

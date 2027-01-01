@@ -4,7 +4,7 @@ import time
 import urllib.error
 import urllib.request
 
-from .config import USER_AGENT
+from jsb_feed.config import USER_AGENT
 
 
 class SiteProblem(Exception):
@@ -12,7 +12,14 @@ class SiteProblem(Exception):
 
 
 def fetch(url: str, tries: int = 3) -> str | None:
-    """Return page text, or None if the page is gone (404/410)."""
+    """Fetch a page, trying again if the site does not answer.
+
+    Returns:
+        The page's text, or None if the page is gone (404 or 410).
+
+    Raises:
+        SiteProblem: Every try failed.
+    """
     for attempt in range(tries):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})

@@ -52,7 +52,9 @@ def test_dry_run_writes_nothing(world):
 
 def test_no_email_address_in_output(world):
     world.day()
-    assert b"me@example.org" not in b"".join(f.read_bytes() for f in world.root.rglob("*") if f.is_file())
+    assert b"me@example.org" not in b"".join(
+        f.read_bytes() for f in world.root.rglob("*") if f.is_file()
+    )
 
 
 def test_resend_errors_hide_addresses(monkeypatch):
@@ -61,7 +63,11 @@ def test_resend_errors_hide_addresses(monkeypatch):
 
     def refuse(*a, **k):
         raise urllib.error.HTTPError(
-            "u", 403, "no", {}, io.BytesIO(b'{"message":"only to your own address (real@example.org)."}')
+            "u",
+            403,
+            "no",
+            {},
+            io.BytesIO(b'{"message":"only to your own address (real@example.org)."}'),
         )
 
     monkeypatch.setattr(mail_module.urllib.request, "urlopen", refuse)

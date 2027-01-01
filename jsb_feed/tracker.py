@@ -4,10 +4,19 @@ import hashlib
 import time
 from datetime import datetime, timedelta
 
-from .config import DETAILS, FETCH_DELAY, FIRST_RUN_LOOKBACK, LISTING_URL, REMIND_DAYS, SITE, SITEMAP_URL, TZ
-from .events import display_title, end_of, say_when, start_of, wants_email
-from .parse import parse_event, parse_listing, parse_sitemap
-from .web import SiteProblem, fetch
+from jsb_feed.config import (
+    DETAILS,
+    FETCH_DELAY,
+    FIRST_RUN_LOOKBACK,
+    LISTING_URL,
+    REMIND_DAYS,
+    SITE,
+    SITEMAP_URL,
+    TZ,
+)
+from jsb_feed.events import display_title, end_of, say_when, start_of, wants_email
+from jsb_feed.parse import parse_event, parse_listing, parse_sitemap
+from jsb_feed.web import SiteProblem, fetch
 
 
 def merge(old: dict | None, new: dict, now: datetime, first_run: bool) -> dict:
@@ -46,7 +55,21 @@ def merge(old: dict | None, new: dict, now: datetime, first_run: bool) -> dict:
 
 
 def update(state: dict, now: datetime, get=fetch, delay: float = FETCH_DELAY, log=print) -> dict:
-    """Read the site and return new state. Raises SiteProblem rather than return bad data."""
+    """Read the site and work out the new state.
+
+    Args:
+        state: The state saved by the last run, or an empty dict on the first.
+        now: The current time, in UTC.
+        get: Fetches a page. Tests replace it.
+        delay: Seconds to wait between pages.
+        log: Takes each line for the run log.
+
+    Returns:
+        The new state. The old one is left as it was.
+
+    Raises:
+        SiteProblem: The site looks broken, so its data should not be used.
+    """
     today = now.astimezone(TZ).date()
     first_run = not state.get("last_run")
     old_events = state.get("events", {})
@@ -60,7 +83,10 @@ def update(state: dict, now: datetime, get=fetch, delay: float = FETCH_DELAY, lo
         raise SiteProblem(f"sitemap shrank from {state['sitemap_size']} to {len(sitemap)} pages")
     hosted_slugs, hosted_titles = parse_listing(get(LISTING_URL))
     if not hosted_slugs:
-        log("warning: could not read the hosted section of /events; using images to tell hosts apart")
+        log(
+            "warning: could not read the hosted section of /events; "
+            "using images to tell hosts apart"
+        )
 
     cutoff = (today - timedelta(days=FIRST_RUN_LOOKBACK)).isoformat()
     todo = []
@@ -128,12 +154,21 @@ def update(state: dict, now: datetime, get=fetch, delay: float = FETCH_DELAY, lo
 
     for slug in gone:
         lost = events.pop(slug)
-        twin = next((s for s, e in events.items() if e["title"] == lost["title"] and e["start"] == lost["start"]), None)
+        twin = next(
+            (
+                s
+                for s, e in events.items()
+                if e["title"] == lost["title"] and e["start"] == lost["start"]
+            ),
+            None,
+        )
         if twin:  # page was renamed: keep its identity and history, say nothing
             keep = ("uid", "first_seen", "announced", "reminded")
             events[twin].update({k: lost[k] for k in keep}, sequence=lost["sequence"] + 1)
         elif wants_email(lost) and lost["announced"]:
-            removed.append({"title": display_title(lost), "when": say_when(lost), "url": LISTING_URL})
+            removed.append(
+                {"title": display_title(lost), "when": say_when(lost), "url": LISTING_URL}
+            )
 
     kept = {}
     for slug, err in failures.items():

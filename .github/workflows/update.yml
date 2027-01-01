@@ -37,7 +37,7 @@ jobs:
 
       - name: Dry run
         if: inputs.dry_run
-        run: python -m jsb_feed --dry-run
+        run: uv run --locked jsb-feed --dry-run
 
       - name: Update feeds and send email
         id: update
@@ -47,7 +47,7 @@ jobs:
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
         run: |
           code=0
-          python -m jsb_feed || code=$?
+          uv run --locked jsb-feed || code=$?
           echo "code=$code" >> "$GITHUB_OUTPUT"
 
       # Exit code 1: site problem, nothing changed. 2: feeds fine, email failed.

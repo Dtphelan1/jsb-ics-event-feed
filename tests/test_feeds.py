@@ -19,8 +19,12 @@ def test_first_run_feeds(world):
         "Boston Stationery Festival (day 2 of 2)",
     }
     assert jsb["Japanese New Year Celebration 2027"].start == datetime(2027, 1, 16, 17, tzinfo=UTC)
-    assert jsb["Boston Stationery Festival (day 2 of 2)"].start == datetime(2027, 10, 10, 13, tzinfo=UTC)
-    assert partners["YAMATO: The Drummers of Japan (day 2 of 2)"].end == datetime(2027, 2, 14, 3, tzinfo=UTC)
+    assert jsb["Boston Stationery Festival (day 2 of 2)"].start == datetime(
+        2027, 10, 10, 13, tzinfo=UTC
+    )
+    assert partners["YAMATO: The Drummers of Japan (day 2 of 2)"].end == datetime(
+        2027, 2, 14, 3, tzinfo=UTC
+    )
     assert "Stanley Clarke & Hiromi" in partners and "Joya-e (除夜会)" in partners
     assert runs["Last week: Origami Unfolded"].start == date(2028, 9, 11)
     assert runs["Last week: Origami Unfolded"].end == date(2028, 9, 18)
@@ -43,7 +47,9 @@ def test_time_change_and_cancel(world):
     assert "1 change" in mail[0] and "was Sun, Apr 11, 2027, 5:00 PM" in mail[1]
     entry = world.ics("partners")["Stanley Clarke & Hiromi"]
     assert entry["uid"] == uid and entry["sequence"] == 1
-    world.site.pages["stanley"] = page("CANCELED: Stanley Clarke &amp; Hiromi", "Apr 12, 2027, 7:00 PM")
+    world.site.pages["stanley"] = page(
+        "CANCELED: Stanley Clarke &amp; Hiromi", "Apr 12, 2027, 7:00 PM"
+    )
     assert "Cancelled" in world.day(2)[0][1]
     assert world.ics("partners")["CANCELED: Stanley Clarke & Hiromi"]["status"] == "CANCELLED"
 
@@ -53,7 +59,9 @@ def test_removed_renamed_and_delisted(world):
     uid = world.ics("partners")["Stanley Clarke & Hiromi"]["uid"]
     world.site.hidden.add("stanley")  # delisted but page still up: keep
     assert world.day(1) == [] and "Stanley Clarke & Hiromi" in world.ics("partners")
-    world.site.pages["hiromi-2"] = world.site.pages.pop("stanley")  # renamed: same identity, no email
+    world.site.pages["hiromi-2"] = world.site.pages.pop(
+        "stanley"
+    )  # renamed: same identity, no email
     assert world.day(2) == [] and world.ics("partners")["Stanley Clarke & Hiromi"]["uid"] == uid
     del world.site.pages["hiromi-2"]
     (mail,) = world.day(3)

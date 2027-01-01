@@ -38,12 +38,18 @@ REAL = {
         intro="JSB welcomes all members to join us for a new year social. (Open to JSB Members only)",
         about="Cancellation is permitted prior to January 25th. Registration closes on January 28th or when capacity is reached.",
     ),
-    "boston-stationery-festival": page("Boston Stationery Festival", "Oct 09, 2027, 9:00 AM – Oct 10, 2027, 6:00 PM"),
-    "yamato": page("YAMATO: The Drummers of Japan", "Feb 12, 2027, 8:00 PM – Feb 13, 2027, 10:00 PM"),
+    "boston-stationery-festival": page(
+        "Boston Stationery Festival", "Oct 09, 2027, 9:00 AM – Oct 10, 2027, 6:00 PM"
+    ),
+    "yamato": page(
+        "YAMATO: The Drummers of Japan", "Feb 12, 2027, 8:00 PM – Feb 13, 2027, 10:00 PM"
+    ),
     "joya-e": page("Joya-e (除夜会)", "Dec 31, 2026, 6:00 PM – Jan 01, 2027, 12:30 AM"),
     "stanley": page("Stanley Clarke &amp; Hiromi", "Apr 11, 2027, 5:00 PM"),
     "origami": page("Origami Unfolded", "Dec 09, 2026, 10:00 AM – Sep 17, 2028, 5:00 PM"),
-    "culinary": page("Culinary Adventure in Tokyo, Japan", "Jan 17, 2027, 8:00 AM – Jan 24, 2027, 5:00 PM"),
+    "culinary": page(
+        "Culinary Adventure in Tokyo, Japan", "Jan 17, 2027, 8:00 AM – Jan 24, 2027, 5:00 PM"
+    ),
     "old": page("Old thing", "Mar 01, 2026, 5:00 PM"),
 }
 LISTING = f"""<body>{NAV}<h1>Hosted / Sponsored by JSB</h1><ul>

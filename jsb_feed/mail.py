@@ -10,8 +10,18 @@ import urllib.parse
 import urllib.request
 from datetime import datetime
 
-from .config import DETAILS, FEEDS, LISTING_URL, REMIND_DAYS, SITE, TITLE_EMOJI, TZ, USER_AGENT, WORKDAY_END
-from .events import dedupe, display_title, end_of, say_when, start_of, wants_email
+from jsb_feed.config import (
+    DETAILS,
+    FEEDS,
+    LISTING_URL,
+    REMIND_DAYS,
+    SITE,
+    TITLE_EMOJI,
+    TZ,
+    USER_AGENT,
+    WORKDAY_END,
+)
+from jsb_feed.events import dedupe, display_title, end_of, say_when, start_of, wants_email
 
 
 def email_when(ev) -> str:
@@ -25,7 +35,9 @@ def email_when(ev) -> str:
 def email_title(title: str) -> str:
     """The title, followed by an emoji if it is one of the recurring clubs."""
     return title + "".join(
-        f" {emoji}" for pattern, emoji in TITLE_EMOJI.items() if re.search(pattern, title, re.IGNORECASE)
+        f" {emoji}"
+        for pattern, emoji in TITLE_EMOJI.items()
+        if re.search(pattern, title, re.IGNORECASE)
     )
 
 
@@ -33,15 +45,22 @@ def map_url(location: str) -> str | None:
     """Google Maps search for a street address or "venue, town"; None for "Online" or "Japan"."""
     if "," not in location or re.match(r"online\b", location, re.IGNORECASE):
         return None
-    return "https://www.google.com/maps/search/?" + urllib.parse.urlencode({"api": 1, "query": location})
+    return "https://www.google.com/maps/search/?" + urllib.parse.urlencode(
+        {"api": 1, "query": location}
+    )
 
 
 def count(n: int, word: str) -> str:
+    """Format a number and its noun, like "1 change" or "2 changes"."""
     return f"{n} {word}" + ("" if n == 1 else "s")
 
 
 def compose(state: dict, now: datetime) -> tuple[str, str] | None:
-    """Build the day's email as (subject, html), or None if there is nothing to say."""
+    """Build the day's email.
+
+    Returns:
+        The subject and the HTML body, or None if there is nothing to say.
+    """
     today = now.astimezone(TZ).date()
     live = [e for e in dedupe(state["events"]) if wants_email(e) and end_of(e) > now]
     live.sort(key=lambda e: e["start"])
@@ -50,7 +69,9 @@ def compose(state: dict, now: datetime) -> tuple[str, str] | None:
     due = [
         e
         for e in active
-        if e["announced"] and not e["reminded"] and 0 < (start_of(e).date() - today).days <= REMIND_DAYS
+        if e["announced"]
+        and not e["reminded"]
+        and 0 < (start_of(e).date() - today).days <= REMIND_DAYS
     ]
     changed = [e for e in live if e["changes"]]
     unreadable = [s for s, u in state["unreadable"].items() if not u["reported"]]
@@ -73,11 +94,15 @@ def compose(state: dict, now: datetime) -> tuple[str, str] | None:
         return None
 
     e = html.escape
-    out = ['<div style="font:15px/1.5 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#222;max-width:600px">']
+    out = [
+        '<div style="font:15px/1.5 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;'
+        'color:#222;max-width:600px">'
+    ]
     for heading, items, extra in body:
         out.append(f'<h2 style="font-size:17px;margin:24px 0 8px">{e(heading)}</h2>')
         groups: dict[tuple[str, str], list[dict]] = {}
-        for ev in sorted(items, key=lambda ev: ev["host"] != "jsb"):  # JSB first, each still by date
+        # JSB first, each still by date
+        for ev in sorted(items, key=lambda ev: ev["host"] != "jsb"):
             groups.setdefault((ev["host"], display_title(ev)), []).append(ev)
         section = None
         for (host, title), dates in groups.items():
@@ -96,7 +121,8 @@ def compose(state: dict, now: datetime) -> tuple[str, str] | None:
             if ev["location"]:
                 link = map_url(ev["location"])
                 out.append(
-                    f"<br>{e(ev['location'])}" + (f' - <a href="{e(link, True)}">Google Maps</a>' if link else "")
+                    f"<br>{e(ev['location'])}"
+                    + (f' - <a href="{e(link, True)}">Google Maps</a>' if link else "")
                 )
             if extra:
                 out += [f"<br><b>{e(c)}</b>" for d in dates for c in d["changes"]]
@@ -107,11 +133,16 @@ def compose(state: dict, now: datetime) -> tuple[str, str] | None:
             out.append("</p>")
     if state["removed"]:
         subject.append(f"{len(state['removed'])} removed")
-        out.append('<h2 style="font-size:17px;margin:24px 0 8px">Taken off the site (possibly cancelled)</h2>')
+        out.append(
+            '<h2 style="font-size:17px;margin:24px 0 8px">'
+            "Taken off the site (possibly cancelled)</h2>"
+        )
         out += [f"<p>{e(r['title'])}<br>{e(r['when'])}</p>" for r in state["removed"]]
     if unreadable:
         subject = subject or [f"{count(len(unreadable), 'page')} could not be read"]
-        out.append('<h2 style="font-size:17px;margin:24px 0 8px">Pages the feed could not read</h2>')
+        out.append(
+            '<h2 style="font-size:17px;margin:24px 0 8px">Pages the feed could not read</h2>'
+        )
         out += [f'<p><a href="{SITE}{DETAILS}{e(s, True)}">{e(s)}</a></p>' for s in unreadable]
     out.append(
         f'<p style="color:#777;font-size:13px">Unofficial feed of <a href="{LISTING_URL}">'
@@ -121,7 +152,11 @@ def compose(state: dict, now: datetime) -> tuple[str, str] | None:
 
 
 def send_email(subject: str, body: str) -> None:
-    """Send through Resend. Raises on failure."""
+    """Send through Resend, to the address in EMAIL_TO.
+
+    Raises:
+        RuntimeError: Resend refused the email. Any address in its reply is masked.
+    """
     payload = {
         "from": os.environ.get("EMAIL_FROM") or "JSB events <onboarding@resend.dev>",
         "to": [os.environ["EMAIL_TO"]],

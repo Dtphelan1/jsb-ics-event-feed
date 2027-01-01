@@ -5,20 +5,21 @@ import os
 from datetime import datetime
 from pathlib import Path
 
-from .config import FEEDS, FETCH_DELAY
-from .events import dedupe, display_title, feed_of, say_when
-from .ics import build_ics
-from .mail import compose, send_email
-from .tracker import mark_sent, update
-from .web import SiteProblem, fetch
+from jsb_feed.config import FEEDS, FETCH_DELAY
+from jsb_feed.events import dedupe, display_title, feed_of, say_when
+from jsb_feed.ics import build_ics
+from jsb_feed.mail import compose, send_email
+from jsb_feed.tracker import mark_sent, update
+from jsb_feed.web import SiteProblem, fetch
 
 
 def cell(text: str) -> str:
+    """Escape text for a Markdown table cell."""
     return text.replace("|", "\\|")
 
 
 def report(state: dict) -> str:
-    """Markdown table of every event, for the run log."""
+    """Write a Markdown table of every event, for the run log."""
     rows = ["| Feed | When | Event | Where | Sign-up note |", "|---|---|---|---|---|"]
     for ev in sorted(dedupe(state["events"]), key=lambda e: e["start"]):
         rows.append(
@@ -31,14 +32,30 @@ def report(state: dict) -> str:
 
 
 def write_atomic(path: Path, text: str) -> None:
+    """Write a file in one step, so a crash cannot leave half of it."""
     path.parent.mkdir(parents=True, exist_ok=True)
     temp = path.with_suffix(path.suffix + ".tmp")
     temp.write_text(text, encoding="utf-8", newline="")
     temp.replace(path)
 
 
-def run(root: Path, now: datetime, dry_run=False, get=fetch, send=send_email, delay=FETCH_DELAY) -> int:
-    """Returns the exit code: 0 fine, 1 site problem and nothing written, 2 feeds updated but email failed."""
+def run(
+    root: Path, now: datetime, dry_run=False, get=fetch, send=send_email, delay=FETCH_DELAY
+) -> int:
+    """Do one whole run.
+
+    Args:
+        root: Folder holding state/ and public/.
+        now: The current time, in UTC.
+        dry_run: Print what was read, and write and send nothing.
+        get: Fetches a page. Tests replace it.
+        send: Sends an email. Tests replace it.
+        delay: Seconds to wait between pages.
+
+    Returns:
+        The exit code: 0 if all went well, 1 for a site problem with nothing written, 2 if the
+        feeds were updated but the email failed.
+    """
     state_file = root / "state" / "events.json"
     state = json.loads(state_file.read_text(encoding="utf-8")) if state_file.exists() else {}
     try:

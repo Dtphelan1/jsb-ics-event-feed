@@ -1,4 +1,7 @@
-"""Reading the site's pages: event pages, the sitemap and the /events listing. No network, no state."""
+"""Reading the site's pages: event pages, the sitemap and the /events listing.
+
+No network, no state.
+"""
 
 import html
 import json
@@ -6,10 +9,11 @@ import re
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from html.parser import HTMLParser
+from typing import override
 
-from .config import DETAILS, SITE, TZ
-from .events import CANCELLED
-from .web import SiteProblem
+from jsb_feed.config import DETAILS, SITE, TZ
+from jsb_feed.events import CANCELLED
+from jsb_feed.web import SiteProblem
 
 BLOCK_TAGS = {
     "p",
@@ -40,13 +44,22 @@ SKIP_TAGS = {"script", "style", "noscript", "svg", "template"}
 
 
 def clean(text: str) -> str:
+    """Collapse every run of whitespace, including the invisible kinds, to one space."""
     return re.sub(r"[\s\u00a0\u202f\u2009\u200b]+", " ", text).strip()
 
 
 class Page(HTMLParser):
-    """Flatten HTML to a list of text blocks, links (with position) and JSON-LD."""
+    """Flatten HTML to a list of text blocks, links (with position) and JSON-LD.
+
+    Attributes:
+        blocks: (tag, text) for each block of text, in page order.
+        links: (position, text, address) for each link, where position counts the blocks before it.
+        image_alts: The alternative text of every image.
+        json_ld: The source of each JSON-LD script.
+    """
 
     def __init__(self, source: str):
+        """Parse the whole of source straight away."""
         super().__init__(convert_charrefs=True)
         self.blocks: list[tuple[str, str]] = []
         self.links: list[tuple[int, str, str]] = []
@@ -66,6 +79,7 @@ class Page(HTMLParser):
             self.blocks.append((self._tag, text))
         self._buf = []
 
+    @override
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         if tag == "script" and attrs.get("type") == "application/ld+json":
@@ -83,6 +97,7 @@ class Page(HTMLParser):
         if tag == "img" and attrs.get("alt"):
             self.image_alts.add(clean(attrs["alt"]))
 
+    @override
     def handle_endtag(self, tag):
         if tag in SKIP_TAGS:
             if tag == "script" and self._ld is not None:
@@ -98,6 +113,7 @@ class Page(HTMLParser):
         if tag in BLOCK_TAGS:
             self._flush()
 
+    @override
     def handle_data(self, data):
         if self._ld is not None:
             self._ld.append(data)
@@ -137,7 +153,14 @@ def _moment(day: str, clock: str, zone: str | None) -> datetime:
 
 
 def parse_when(text: str) -> tuple[datetime, datetime | None] | None:
-    """Parse the site's 'Time & Location' line. Returns (start, end or None)."""
+    """Parse the site's 'Time & Location' line.
+
+    Returns:
+        The start, and the end if one is listed. None if the text holds no date.
+
+    Raises:
+        ValueError: The time zone is unknown, or the end is not after the start.
+    """
     m = WHEN.search(clean(text))
     if not m:
         return None
@@ -184,6 +207,7 @@ TBD = re.compile(r"\b(?:date|time)\b.*\bTBD\b|\bTBD\b.*\b(?:date|time)\b|^TBD$",
 
 
 def parse_json_ld(page: Page) -> dict | None:
+    """Find the page's structured data for an event, or None if it has none."""
     for raw in page.json_ld:
         try:
             data = json.loads(raw)
@@ -197,14 +221,30 @@ def parse_json_ld(page: Page) -> dict | None:
 
 
 def parse_event(source: str, url: str) -> dict:
-    """Parse one event page. Raises ValueError if no usable date is found."""
+    """Parse one event page.
+
+    Returns:
+        The event. Its start is None if the page says the date is still to be decided.
+
+    Raises:
+        ValueError: The page has no title or no usable date.
+    """
     page = Page(source)
     heading = next((i for i, (tag, _) in enumerate(page.blocks) if tag == "h1"), None)
     where = next(
-        (i for i, (_, t) in enumerate(page.blocks) if re.fullmatch(r"time (?:&|and) location", t, re.IGNORECASE)), None
+        (
+            i
+            for i, (_, t) in enumerate(page.blocks)
+            if re.fullmatch(r"time (?:&|and) location", t, re.IGNORECASE)
+        ),
+        None,
     )
     ld = parse_json_ld(page) or {}
-    title = page.blocks[heading][1] if heading is not None else clean(html.unescape(str(ld.get("name") or "")))
+    title = (
+        page.blocks[heading][1]
+        if heading is not None
+        else clean(html.unescape(str(ld.get("name") or "")))
+    )
     if not title:
         raise ValueError("no title found")
 
@@ -238,7 +278,9 @@ def parse_event(source: str, url: str) -> dict:
             address = place.get("address")
             if isinstance(address, dict):
                 address = address.get("streetAddress")
-            location = location or clean(", ".join(str(p) for p in (place.get("name"), address) if p))
+            location = location or clean(
+                ", ".join(str(p) for p in (place.get("name"), address) if p)
+            )
     if when is None and not tbd:
         raise ValueError("no date found")
 
@@ -264,7 +306,9 @@ def parse_event(source: str, url: str) -> dict:
         "register": register,
         "deadline": clean(deadline.group(0)) if deadline else "",
         "members": bool(MEMBERS.search(f"{intro} {about}")),
-        "cancelled": bool(CANCELLED.search(title) or "EventCancelled" in str(ld.get("eventStatus"))),
+        "cancelled": bool(
+            CANCELLED.search(title) or "EventCancelled" in str(ld.get("eventStatus"))
+        ),
         "has_image": title in page.image_alts,
     }
 
@@ -273,7 +317,14 @@ def parse_event(source: str, url: str) -> dict:
 
 
 def parse_sitemap(source: str) -> dict[str, dict]:
-    """slug -> {lastmod, has_image}. Merges the '/form' twin that Wix lists for some events."""
+    """Parse the sitemap, merging the '/form' twin that Wix lists for some events.
+
+    Returns:
+        A dict of lastmod and has_image for each event page, by slug.
+
+    Raises:
+        SiteProblem: The sitemap is not valid XML.
+    """
     out: dict[str, dict] = {}
     try:
         root = ET.fromstring(source.encode("utf-8"))  # noqa: S314 - JSB's own sitemap, over https
@@ -291,10 +342,14 @@ def parse_sitemap(source: str) -> dict[str, dict]:
 
 
 def parse_listing(source: str | None) -> tuple[set[str], set[str]]:
-    """Slugs and titles in the 'Hosted / Sponsored by JSB' section of /events."""
+    """Find the slugs and titles in the 'Hosted / Sponsored by JSB' section of /events."""
     page = Page(source or "")
-    first = next((i for i, (_, t) in enumerate(page.blocks) if t.startswith("Hosted / Sponsored")), None)
-    last = next((i for i, (_, t) in enumerate(page.blocks) if t.startswith("From Our Friends")), None)
+    first = next(
+        (i for i, (_, t) in enumerate(page.blocks) if t.startswith("Hosted / Sponsored")), None
+    )
+    last = next(
+        (i for i, (_, t) in enumerate(page.blocks) if t.startswith("From Our Friends")), None
+    )
     if first is None or last is None or last < first:
         return set(), set()
     slugs, titles = set(), set()

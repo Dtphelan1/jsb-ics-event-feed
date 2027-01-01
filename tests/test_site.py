@@ -15,5 +15,7 @@ def test_landing_page_offers_each_feed():
 
 def test_landing_page_title_matches_heading():
     source = INDEX.read_text(encoding="utf-8")
-    title, heading = (re.search(rf"<{tag}>(.*?)</{tag}>", source, re.DOTALL)[1].split() for tag in ("title", "h1"))
+    title, heading = (
+        re.search(rf"<{tag}>(.*?)</{tag}>", source, re.DOTALL)[1].split() for tag in ("title", "h1")
+    )
     assert title == heading

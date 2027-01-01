@@ -25,7 +25,9 @@ def world(tmp_path, monkeypatch):
 
         def day(self, n=0, **kw):
             before = len(self.sent)
-            self.code = run(tmp_path, NOW + timedelta(days=n), get=self.site, send=self.send, delay=0, **kw)
+            self.code = run(
+                tmp_path, NOW + timedelta(days=n), get=self.site, send=self.send, delay=0, **kw
+            )
             return self.sent[before:]
 
         def ics(self, feed):

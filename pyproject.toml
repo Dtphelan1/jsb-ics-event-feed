@@ -6,10 +6,10 @@ readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.13"
-dependencies = []       # standard library only, so the daily job has nothing to install
+dependencies = []  # standard library only
 
 [project.scripts]
-jsb-feed = "jsb_feed.__main__:main"
+jsb-feed = "jsb_feed.cli:main"
 
 [dependency-groups]
 dev = [
@@ -27,13 +27,14 @@ build-backend = "hatchling.build"
 packages = ["jsb_feed"]
 
 [tool.ruff]
-line-length = 120
+line-length = 100
 
-# The same lint rules as cumulus-library and cumulus-etl. Line length differs: they use 100.
+# The line length and lint rules of cumulus-library and cumulus-etl, plus Google style docstrings.
 [tool.ruff.lint]
-allowed-confusables = ["’", "–"]  # allow proper apostrophes, and the en dashes JSB uses in time ranges
+allowed-confusables = ["’", "–"]  # allow proper apostrophes, and the en dashes in JSB's time ranges
 select = [
     "A",  # prevent using keywords that clobber python builtins
+    "D",  # docstrings, in the Google style set below
     "E",  # pycodestyle
     "F",  # pyflakes
     "I",  # isort
@@ -41,14 +42,22 @@ select = [
     "RUF",  # the ruff developer's own rules
     "S",  # bandit security warnings
     "T201",  # checks for print statements
+    "TID252",  # import from the named package, never relatively
     "UP",  # alert you when better syntax is available in your python version
 ]
 ignore = ["S310"]  # flags every urlopen, and ours only open https addresses built from constants
 
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "all"
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
 [tool.ruff.lint.per-file-ignores]
-"jsb_feed/__main__.py" = ["T201"]  # printing is how a command line tool reports
+"jsb_feed/cli.py" = ["T201"]  # printing is how a command line tool reports
 "jsb_feed/pipeline.py" = ["T201"]  # prints the run log that GitHub shows
-"tests/**" = ["E501", "S"]  # sample pages have long lines, and tests do suspicious stuff that's fine
+# Test names say what they check, sample pages have long lines, and suspicious stuff is fine here.
+"tests/**" = ["D", "E501", "S"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
