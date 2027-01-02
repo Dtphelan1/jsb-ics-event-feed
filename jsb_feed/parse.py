@@ -135,7 +135,7 @@ WHEN = re.compile(
 EASTERN = {None, "EST", "EDT", "ET"}
 
 
-def _moment(day: str, clock: str, zone: str | None) -> datetime:
+def _parse_moment(day: str, clock: str, zone: str | None) -> datetime:
     month, rest = day.split(" ", 1)
     day_part = datetime.strptime(f"{month[:3]} {rest}", "%b %d, %Y")
     parsed = datetime.strptime(re.sub(r"[ .]", "", clock).upper(), "%I:%M%p")
@@ -165,12 +165,12 @@ def parse_when(text: str) -> tuple[datetime, datetime | None] | None:
     if not m:
         return None
     if not m["t1"]:  # date only: treat as all day
-        start = _moment(m["d1"], "12:00 AM", None)
-        return start, _moment(m["d2"] or m["d1"], "11:59 PM", None)
-    start = _moment(m["d1"], m["t1"], m["z1"] or m["z2"])
+        start = _parse_moment(m["d1"], "12:00 AM", None)
+        return start, _parse_moment(m["d2"] or m["d1"], "11:59 PM", None)
+    start = _parse_moment(m["d1"], m["t1"], m["z1"] or m["z2"])
     if not m["t2"]:
         return start, None
-    end = _moment(m["d2"] or m["d1"], m["t2"], m["z2"] or m["z1"])
+    end = _parse_moment(m["d2"] or m["d1"], m["t2"], m["z2"] or m["z1"])
     if end <= start and not m["d2"]:
         end += timedelta(days=1)
     if end <= start:
@@ -178,7 +178,7 @@ def parse_when(text: str) -> tuple[datetime, datetime | None] | None:
     return start, end
 
 
-def _iso(value) -> datetime | None:
+def _parse_iso(value) -> datetime | None:
     try:
         parsed = datetime.fromisoformat(str(value))
     except ValueError:
@@ -271,8 +271,8 @@ def parse_event(source: str, url: str) -> dict:
             intro = max(candidates, key=len, default="")
             if len(intro) < 40:  # only the short date and venue lines
                 intro = ""
-    if when is None and _iso(ld.get("startDate")):
-        when = _iso(ld["startDate"]), _iso(ld.get("endDate"))
+    if when is None and _parse_iso(ld.get("startDate")):
+        when = _parse_iso(ld["startDate"]), _parse_iso(ld.get("endDate"))
         place = ld.get("location") or {}
         if isinstance(place, dict):
             address = place.get("address")

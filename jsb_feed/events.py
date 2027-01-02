@@ -13,21 +13,21 @@ CANCELLED = re.compile(
 )
 
 
-def start_of(ev) -> datetime:
-    """Start time, in Boston time."""
+def get_start(ev) -> datetime:
+    """Get the start, in Boston time."""
     return datetime.fromisoformat(ev["start"]).astimezone(TZ)
 
 
-def end_of(ev) -> datetime:
-    """End time, in Boston time. Assumes DEFAULT_HOURS when the site lists none."""
+def get_end(ev) -> datetime:
+    """Get the end, in Boston time, assuming DEFAULT_HOURS when the site lists none."""
     if ev["end"]:
         return datetime.fromisoformat(ev["end"]).astimezone(TZ)
-    return start_of(ev) + timedelta(hours=DEFAULT_HOURS)
+    return get_start(ev) + timedelta(hours=DEFAULT_HOURS)
 
 
-def shape(ev) -> str:
-    """Sort an event by length: "single", "sessions", "banner" or "run"."""
-    start, end = start_of(ev), end_of(ev)
+def classify_event(ev) -> str:
+    """Classify an event by length, as "single", "sessions", "banner" or "run"."""
+    start, end = get_start(ev), get_end(ev)
     length = end - start
     if length <= SINGLE_MAX:
         return "single"
@@ -37,11 +37,13 @@ def shape(ev) -> str:
     return "banner" if length <= BANNER_MAX else "run"
 
 
-def feed_of(ev) -> str:
-    """Name of the feed an event belongs in, a key of FEEDS."""
-    kind = shape(ev)
+def choose_feed(ev) -> str:
+    """Choose the feed an event belongs in, a key of FEEDS."""
+    kind = classify_event(ev)
     if kind == "run" or (
-        kind == "banner" and ev["host"] == "partners" and end_of(ev) - start_of(ev) >= SESSIONS_MAX
+        kind == "banner"
+        and ev["host"] == "partners"
+        and get_end(ev) - get_start(ev) >= SESSIONS_MAX
     ):
         return "long-runs"
     return ev["host"]
@@ -49,35 +51,37 @@ def feed_of(ev) -> str:
 
 def wants_email(ev) -> bool:
     """Whether the email covers this event. Long runs are only in their feed."""
-    return feed_of(ev) != "long-runs"
+    return choose_feed(ev) != "long-runs"
 
 
-def display_title(ev) -> str:
-    """The title, marked if the event is cancelled or for members only."""
+def format_title(ev) -> str:
+    """Format the title, marking events that are cancelled or for members only."""
     prefix = "CANCELLED: " if ev["cancelled"] and not CANCELLED.search(ev["title"]) else ""
     return prefix + ("[Members] " if ev["members"] else "") + ev["title"]
 
 
-def day(when: datetime) -> str:
+def format_day(when: datetime) -> str:
     """Format a date like "Sat, Apr 3, 2027"."""
     return f"{when:%a, %b} {when.day}, {when.year}"
 
 
-def clock(when: datetime) -> str:
+def format_time(when: datetime) -> str:
     """Format a time like "7:00 PM"."""
     return f"{when:%I:%M %p}".lstrip("0")
 
 
-def say_when(ev) -> str:
-    """Describe the date and time in words, to suit the event's shape."""
-    start, end, kind = start_of(ev), end_of(ev), shape(ev)
+def format_when(ev) -> str:
+    """Format the date and time in words, to suit the kind of event."""
+    start, end, kind = get_start(ev), get_end(ev), classify_event(ev)
+    first_day, last_day = format_day(start), format_day(end)
+    start_time, end_time = format_time(start), format_time(end)
     if start.time() == datetime.min.time() and (end.hour, end.minute) == (23, 59):
-        return day(start) if start.date() == end.date() else f"{day(start)} – {day(end)}"
+        return first_day if first_day == last_day else f"{first_day} – {last_day}"
     if kind == "single":
-        return f"{day(start)}, {clock(start)}" + (f" – {clock(end)}" if ev["end"] else "")
+        return f"{first_day}, {start_time}" + (f" – {end_time}" if ev["end"] else "")
     if kind == "sessions":
-        return f"{day(start)} – {day(end)}, {clock(start)} – {clock(end)} each day (check times)"
-    return f"{day(start)} – {day(end)}"
+        return f"{first_day} – {last_day}, {start_time} – {end_time} each day (check times)"
+    return f"{first_day} – {last_day}"
 
 
 def dedupe(events: dict) -> list[dict]:

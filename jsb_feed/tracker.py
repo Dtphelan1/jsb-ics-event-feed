@@ -14,7 +14,7 @@ from jsb_feed.config import (
     SITEMAP_URL,
     TZ,
 )
-from jsb_feed.events import display_title, end_of, say_when, start_of, wants_email
+from jsb_feed.events import format_title, format_when, get_end, get_start, wants_email
 from jsb_feed.parse import parse_event, parse_listing, parse_sitemap
 from jsb_feed.web import SiteProblem, fetch
 
@@ -22,7 +22,7 @@ from jsb_feed.web import SiteProblem, fetch
 def merge(old: dict | None, new: dict, now: datetime, first_run: bool) -> dict:
     """Combine a freshly parsed page with what we knew, queueing anything worth emailing."""
     today = now.astimezone(TZ).date()
-    days_left = (start_of(new).date() - today).days
+    days_left = (get_start(new).date() - today).days
     if old is None:
         slug = new["url"].split(DETAILS, 1)[1]
         return {
@@ -40,12 +40,12 @@ def merge(old: dict | None, new: dict, now: datetime, first_run: bool) -> dict:
     if not differs:
         return ev
     ev["sequence"], ev["changed_at"] = old["sequence"] + 1, now.isoformat()
-    if ev["announced"] and end_of(ev) > now:
+    if ev["announced"] and get_end(ev) > now:
         changes = list(old["changes"])
         if new["cancelled"] and not old["cancelled"]:
             changes.append("Cancelled")
         if "start" in differs or "end" in differs:
-            changes.append(f"Time: was {say_when(old)}")
+            changes.append(f"Time: was {format_when(old)}")
         if "location" in differs:
             changes.append(f"Venue: was {old['location'] or 'not listed'}")
         ev["changes"] = changes
@@ -92,7 +92,7 @@ def update(state: dict, now: datetime, get=fetch, delay: float = FETCH_DELAY, lo
     todo = []
     for slug, info in sitemap.items():
         known = old_events.get(slug)
-        if known and end_of(known) > now:
+        if known and get_end(known) > now:
             todo.append(slug)  # upcoming: recheck daily
         elif known or slug in seen:
             if info["lastmod"] > (seen[slug] if slug in seen else known.get("lastmod", "")):
@@ -101,7 +101,7 @@ def update(state: dict, now: datetime, get=fetch, delay: float = FETCH_DELAY, lo
             todo.append(slug)
         else:
             seen[slug] = info["lastmod"]
-    missing = [s for s, ev in old_events.items() if s not in sitemap and end_of(ev) > now]
+    missing = [s for s, ev in old_events.items() if s not in sitemap and get_end(ev) > now]
 
     events, failures, removed, gone = dict(old_events), {}, list(state.get("removed", [])), []
     log(f"{len(sitemap)} event pages listed, checking {len(todo) + len(missing)}")
@@ -115,7 +115,7 @@ def update(state: dict, now: datetime, get=fetch, delay: float = FETCH_DELAY, lo
         finally:
             time.sleep(delay)
         if source is None:
-            if slug in old_events and end_of(old_events[slug]) > now:
+            if slug in old_events and get_end(old_events[slug]) > now:
                 gone.append(slug)
             continue
         info = sitemap.get(slug, {"lastmod": "", "has_image": False})
@@ -135,7 +135,7 @@ def update(state: dict, now: datetime, get=fetch, delay: float = FETCH_DELAY, lo
         hosted = slug in hosted_slugs or new["title"] in hosted_titles or has_image
         new["host"] = "jsb" if hosted else "partners"
         old = old_events.get(slug)
-        if old is None and end_of(new) <= now:
+        if old is None and get_end(new) <= now:
             seen[slug] = info["lastmod"]  # already over when first seen
             continue
         # lastmod alone is not a change worth bumping the calendar entry for
@@ -167,7 +167,7 @@ def update(state: dict, now: datetime, get=fetch, delay: float = FETCH_DELAY, lo
             events[twin].update({k: lost[k] for k in keep}, sequence=lost["sequence"] + 1)
         elif wants_email(lost) and lost["announced"]:
             removed.append(
-                {"title": display_title(lost), "when": say_when(lost), "url": LISTING_URL}
+                {"title": format_title(lost), "when": format_when(lost), "url": LISTING_URL}
             )
 
     kept = {}
@@ -190,7 +190,7 @@ def mark_sent(state: dict, now: datetime) -> None:
     today = now.astimezone(TZ).date()
     for ev in state["events"].values():
         ev["announced"], ev["changes"] = True, []
-        if (start_of(ev).date() - today).days <= REMIND_DAYS:
+        if (get_start(ev).date() - today).days <= REMIND_DAYS:
             ev["reminded"] = True
     for item in state["unreadable"].values():
         item["reported"] = True

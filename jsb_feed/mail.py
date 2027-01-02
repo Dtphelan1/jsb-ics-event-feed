@@ -21,19 +21,19 @@ from jsb_feed.config import (
     USER_AGENT,
     WORKDAY_END,
 )
-from jsb_feed.events import dedupe, display_title, end_of, say_when, start_of, wants_email
+from jsb_feed.events import dedupe, format_title, format_when, get_end, get_start, wants_email
 
 
-def email_when(ev) -> str:
-    """The day/time line, led by a sun (starts in the workday) or a sunset (starts after it)."""
-    text, start = say_when(ev), start_of(ev)
+def format_email_when(ev) -> str:
+    """Format the day and time, led by a sun (starts in the workday) or a sunset (starts later)."""
+    text, start = format_when(ev), get_start(ev)
     if not re.search(r"\d:\d\d [AP]M", text):  # all-day, or a range shown without times
         return text
     return f"{'☀️' if start.hour < WORKDAY_END else '🌇'} {text}"
 
 
-def email_title(title: str) -> str:
-    """The title, followed by an emoji if it is one of the recurring clubs."""
+def format_email_title(title: str) -> str:
+    """Add an emoji after the title if it is one of the recurring clubs."""
     return title + "".join(
         f" {emoji}"
         for pattern, emoji in TITLE_EMOJI.items()
@@ -41,8 +41,8 @@ def email_title(title: str) -> str:
     )
 
 
-def map_url(location: str) -> str | None:
-    """Google Maps search for a street address or "venue, town"; None for "Online" or "Japan"."""
+def build_map_url(location: str) -> str | None:
+    """Build a Google Maps search for an address or "venue, town"; None for "Online" or "Japan"."""
     if "," not in location or re.match(r"online\b", location, re.IGNORECASE):
         return None
     return "https://www.google.com/maps/search/?" + urllib.parse.urlencode(
@@ -50,7 +50,7 @@ def map_url(location: str) -> str | None:
     )
 
 
-def count(n: int, word: str) -> str:
+def format_count(n: int, word: str) -> str:
     """Format a number and its noun, like "1 change" or "2 changes"."""
     return f"{n} {word}" + ("" if n == 1 else "s")
 
@@ -62,7 +62,7 @@ def compose(state: dict, now: datetime) -> tuple[str, str] | None:
         The subject and the HTML body, or None if there is nothing to say.
     """
     today = now.astimezone(TZ).date()
-    live = [e for e in dedupe(state["events"]) if wants_email(e) and end_of(e) > now]
+    live = [e for e in dedupe(state["events"]) if wants_email(e) and get_end(e) > now]
     live.sort(key=lambda e: e["start"])
     active = [e for e in live if not e["cancelled"]]
     new = [e for e in active if not e["announced"]]
@@ -71,7 +71,7 @@ def compose(state: dict, now: datetime) -> tuple[str, str] | None:
         for e in active
         if e["announced"]
         and not e["reminded"]
-        and 0 < (start_of(e).date() - today).days <= REMIND_DAYS
+        and 0 < (get_start(e).date() - today).days <= REMIND_DAYS
     ]
     changed = [e for e in live if e["changes"]]
     unreadable = [s for s, u in state["unreadable"].items() if not u["reported"]]
@@ -79,16 +79,16 @@ def compose(state: dict, now: datetime) -> tuple[str, str] | None:
 
     body, subject = [], []
     if welcome:
-        subject.append(f"feed is running, {count(len(active), 'upcoming event')}")
+        subject.append(f"feed is running, {format_count(len(active), 'upcoming event')}")
         body.append(("Everything coming up", active, None))
     if new:
-        subject.append(count(len(new), "new event"))
+        subject.append(format_count(len(new), "new event"))
         body.append(("New", new, None))
     if due:
-        subject.append(count(len(due), "sign-up reminder"))
+        subject.append(format_count(len(due), "sign-up reminder"))
         body.append(("About a month away: time to sign up", due, None))
     if changed:
-        subject.append(count(len(changed), "change"))
+        subject.append(format_count(len(changed), "change"))
         body.append(("Changed", changed, "changes"))
     if not (body or state["removed"] or unreadable):
         return None
@@ -103,7 +103,7 @@ def compose(state: dict, now: datetime) -> tuple[str, str] | None:
         groups: dict[tuple[str, str], list[dict]] = {}
         # JSB first, each still by date
         for ev in sorted(items, key=lambda ev: ev["host"] != "jsb"):
-            groups.setdefault((ev["host"], display_title(ev)), []).append(ev)
+            groups.setdefault((ev["host"], format_title(ev)), []).append(ev)
         section = None
         for (host, title), dates in groups.items():
             if host != section:
@@ -115,11 +115,11 @@ def compose(state: dict, now: datetime) -> tuple[str, str] | None:
             ev = dates[0]
             out.append(
                 f'<p style="margin:0 0 16px"><a href="{e(ev["url"], True)}" '
-                f'style="color:#b3141c;font-weight:600;text-decoration:none">{e(email_title(title))}</a><br>'
+                f'style="color:#b3141c;font-weight:600;text-decoration:none">{e(format_email_title(title))}</a><br>'
             )
-            out.append("<br>".join(e(email_when(d)) for d in dates))
+            out.append("<br>".join(e(format_email_when(d)) for d in dates))
             if ev["location"]:
-                link = map_url(ev["location"])
+                link = build_map_url(ev["location"])
                 out.append(
                     f"<br>{e(ev['location'])}"
                     + (f' - <a href="{e(link, True)}">Google Maps</a>' if link else "")
@@ -139,7 +139,7 @@ def compose(state: dict, now: datetime) -> tuple[str, str] | None:
         )
         out += [f"<p>{e(r['title'])}<br>{e(r['when'])}</p>" for r in state["removed"]]
     if unreadable:
-        subject = subject or [f"{count(len(unreadable), 'page')} could not be read"]
+        subject = subject or [f"{format_count(len(unreadable), 'page')} could not be read"]
         out.append(
             '<h2 style="font-size:17px;margin:24px 0 8px">Pages the feed could not read</h2>'
         )

@@ -5,7 +5,7 @@ from datetime import date
 import pytest
 from fakes import page
 
-from jsb_feed.mail import map_url
+from jsb_feed.mail import build_map_url
 
 
 def test_email_sections_by_host(world):
@@ -67,7 +67,11 @@ def test_map_links(world):
         '<br>Bow Market, Somerville - <a href="https://www.google.com/maps/search/'
         '?api=1&amp;query=Bow+Market%2C+Somerville">Google Maps</a>'
     ) in body
-    assert map_url("Online") is None and map_url("Japan") is None and map_url("") is None
+    assert (
+        build_map_url("Online") is None
+        and build_map_url("Japan") is None
+        and build_map_url("") is None
+    )
 
 
 def test_new_then_reminder_once(world):

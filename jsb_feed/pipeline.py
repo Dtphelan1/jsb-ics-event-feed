@@ -6,28 +6,29 @@ from datetime import datetime
 from pathlib import Path
 
 from jsb_feed.config import FEEDS, FETCH_DELAY
-from jsb_feed.events import dedupe, display_title, feed_of, say_when
+from jsb_feed.events import choose_feed, dedupe, format_title, format_when
 from jsb_feed.ics import build_ics
 from jsb_feed.mail import compose, send_email
 from jsb_feed.tracker import mark_sent, update
 from jsb_feed.web import SiteProblem, fetch
 
 
-def cell(text: str) -> str:
+def escape_cell(text: str) -> str:
     """Escape text for a Markdown table cell."""
     return text.replace("|", "\\|")
 
 
-def report(state: dict) -> str:
-    """Write a Markdown table of every event, for the run log."""
+def build_report(state: dict) -> str:
+    """Build a Markdown table of every event, for the run log."""
     rows = ["| Feed | When | Event | Where | Sign-up note |", "|---|---|---|---|---|"]
     for ev in sorted(dedupe(state["events"]), key=lambda e: e["start"]):
         rows.append(
-            f"| {feed_of(ev)} | {cell(say_when(ev))} | [{cell(display_title(ev))}]({ev['url']}) "
-            f"| {cell(ev['location'])} | {cell(ev['deadline'])} |"
+            f"| {choose_feed(ev)} | {escape_cell(format_when(ev))} "
+            f"| [{escape_cell(format_title(ev))}]({ev['url']}) "
+            f"| {escape_cell(ev['location'])} | {escape_cell(ev['deadline'])} |"
         )
     for slug, item in state["unreadable"].items():
-        rows.append(f"| **not read** | | {slug} | | {cell(item['error'])} |")
+        rows.append(f"| **not read** | | {slug} | | {escape_cell(item['error'])} |")
     return "\n".join(rows)
 
 
@@ -63,7 +64,7 @@ def run(
     except SiteProblem as err:
         print(f"::error::{err}. Existing feeds were left alone.")
         return 1
-    summary = report(state)
+    summary = build_report(state)
     print(summary)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as handle:
@@ -73,7 +74,7 @@ def run(
         return 0
 
     for feed in FEEDS:
-        chosen = [ev for ev in dedupe(state["events"]) if feed_of(ev) == feed]
+        chosen = [ev for ev in dedupe(state["events"]) if choose_feed(ev) == feed]
         write_atomic(root / "public" / f"{feed}.ics", build_ics(feed, chosen))
     status, message = 0, compose(state, now)
     if message and not (os.environ.get("RESEND_API_KEY") and os.environ.get("EMAIL_TO")):
